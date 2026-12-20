@@ -5,7 +5,7 @@ import { obtenerConector } from "@/lib/conectores/registro";
 import type { Plataforma } from "@/lib/conectores/tipos";
 
 const PERMITIDAS = new Set<Plataforma>(["mercadolibre", "meta", "ga4"]);
-const COOKIE_STATE = "unifica_oauth_state";
+const COOKIE_STATE = "unifique_oauth_state";
 
 function baseUrl(req: NextRequest): string {
   return (process.env.NEXT_PUBLIC_APP_URL ?? req.nextUrl.origin).replace(/\/$/, "");

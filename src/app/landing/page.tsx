@@ -15,7 +15,7 @@ import { MarcoPublico } from "@/components/marco-publico";
 import { PLATAFORMAS } from "@/lib/conectores/registro";
 
 export const metadata: Metadata = {
-  title: "Unifica — Todas tus ventas y anuncios en un solo panel (LATAM)",
+  title: "Unifique — Todas tus ventas y anuncios en un solo panel (LATAM)",
   description:
     "Centralizá Mercado Libre, Meta Ads, Google Analytics 4, Google Ads, Tiendanube, Shopify y TikTok Ads en un dashboard multi-moneda para vendedores y agencias.",
 };
@@ -92,7 +92,7 @@ export default function PaginaLanding() {
                 Todas tus ventas y tu pauta de LATAM en un solo panel.
               </h1>
               <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
-                Unifica centraliza{" "}
+                Unifique centraliza{" "}
                 <strong className="text-slate-900">
                   Mercado Libre, Meta Ads, Google Analytics 4, Google Ads, Tiendanube, Shopify y
                   TikTok Ads
@@ -102,7 +102,7 @@ export default function PaginaLanding() {
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
                   href="/"
-                  className="inline-flex items-center gap-2 rounded-xl bg-slate-950 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#4f46e5] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#3730a3]"
                 >
                   Explorar panel interactivo
                   <ArrowRight className="h-4 w-4" />
@@ -118,12 +118,12 @@ export default function PaginaLanding() {
 
             {/* Tarjeta visual de muestra del panel */}
             <div className="lg:col-span-5">
-              <div className="rounded-2xl border border-slate-800 bg-[#0b1120] p-5 text-slate-100 shadow-2xl shadow-slate-900/20">
+              <div className="rounded-2xl border border-slate-800 bg-[#090d1a] p-5 text-slate-100 shadow-2xl shadow-slate-900/20">
                 <div className="flex items-center justify-between border-b border-slate-800 pb-3">
                   <div className="flex items-center gap-2">
                     <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
                     <span className="text-xs font-semibold text-white">
-                      Resumen unificado · 30D
+                      Resumen Unifique · 30D
                     </span>
                   </div>
                   <span className="rounded-md bg-slate-800 px-2 py-0.5 text-[10px] font-semibold text-slate-300">
@@ -200,14 +200,14 @@ export default function PaginaLanding() {
           </h2>
           <p className="mt-2 text-sm text-slate-600">
             Las herramientas internacionales ignoran Mercado Libre y la multi-moneda regional.
-            Unifica nace desde esa realidad.
+            Unifique nace desde esa realidad.
           </p>
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
           {PILARES.map(({ icono: Icon, titulo, descripcion }) => (
             <div key={titulo} className="card-elevated rounded-2xl p-6">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-950 text-white">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#090d1a] text-white">
                 <Icon className="h-5 w-5" />
               </div>
               <h3 className="mt-4 text-base font-semibold text-slate-950">{titulo}</h3>
@@ -230,7 +230,7 @@ export default function PaginaLanding() {
                 Acceso estrictamente de solo lectura y tokens cifrados
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Unifica nunca modifica campañas, precios ni publicaciones. Solo consulta métricas
+                Unifique nunca modifica campañas, precios ni publicaciones. Solo consulta métricas
                 agregadas y órdenes necesarias para reportes. Los tokens OAuth se cifran con
                 AES-256-GCM y cada organización está aislada a nivel de base de datos (RLS).
               </p>
@@ -270,7 +270,7 @@ export default function PaginaLanding() {
               key={plan.nombre}
               className={`flex flex-col justify-between rounded-2xl border p-6 ${
                 plan.destacado
-                  ? "border-slate-900 bg-[#0b1120] text-white shadow-xl shadow-slate-900/15"
+                  ? "border-indigo-500/40 bg-[#090d1a] text-white shadow-xl shadow-slate-900/15"
                   : "card-elevated text-slate-900"
               }`}
             >

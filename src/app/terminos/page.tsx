@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { MarcoPublico } from "@/components/marco-publico";
 
 export const metadata: Metadata = {
-  title: "Términos de servicio — Unifica",
+  title: "Términos de servicio — Unifique",
   description:
-    "Condiciones generales de uso de la plataforma SaaS de analítica unificada Unifica.",
+    "Condiciones generales de uso de la plataforma SaaS de analítica unificada Unifique.",
 };
 
 export default function PaginaTerminos() {
@@ -22,7 +22,7 @@ export default function PaginaTerminos() {
           <section>
             <h2 className="text-base font-semibold text-slate-900">1. Objeto del servicio</h2>
             <p className="mt-2">
-              Unifica es una aplicación web de analítica comercial que consolida métricas de
+              Unifique es una aplicación web de analítica comercial que consolida métricas de
               ventas, publicidad digital y tráfico web provenientes de cuentas autorizadas por
               el cliente mediante OAuth de solo lectura.
             </p>
@@ -56,7 +56,7 @@ export default function PaginaTerminos() {
               4. Propiedad de los datos y confidencialidad
             </h2>
             <p className="mt-2">
-              Todos los datos sincronizados pertenecen en todo momento al cliente. Unifica solo
+              Todos los datos sincronizados pertenecen en todo momento al cliente. Unifique solo
               los procesa para prestar el servicio contratado conforme a nuestra Política de
               Privacidad.
             </p>

@@ -15,9 +15,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Unifica — Analítica unificada de ventas y publicidad",
+  title: "Unifique — Analítica unificada de ventas y publicidad",
   description:
     "Plataforma SaaS para Latinoamérica que centraliza Mercado Libre, Meta Ads, Google Analytics 4, Google Ads, Tiendanube, Shopify y TikTok Ads.",
+  icons: {
+    icon: "/brand/unifique-isotipo.svg",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

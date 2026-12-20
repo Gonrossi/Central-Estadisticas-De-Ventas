@@ -1,8 +1,8 @@
 # Documento de diseño — Plataforma unificada de analítica de ventas (SaaS LATAM)
 
-> Nombre provisional: **"Unifica"** (a definir)  
-> Repositorio: `Gonrossi/Centralizar-Estad-sticas-De-Ventas`  
-> Estado: v0.2 — aprobado y con base funcional implementada
+> Marca oficial: **"Unifique"** — *Todo tu comercio LATAM, en un solo pulso*  
+> Repositorio: `Gonrossi/Central-Estadisticas-De-Ventas`  
+> Estado: v1.0 — marca definida en OpenPencil y base funcional desplegada
 
 ## 1. Visión
 

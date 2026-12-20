@@ -41,7 +41,7 @@ node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
 
 Cuando un usuario autenticado completa `/api/oauth/[plataforma]/callback`:
 
-1. El servidor verifica la cookie CSRF (`unifica_oauth_state`) con `timingSafeEqual`.
+1. El servidor verifica la cookie CSRF (`unifique_oauth_state`) con `timingSafeEqual`.
 2. Canjea el `code` por tokens y consulta `listarCuentas()`.
 3. Si el usuario todavía no tiene organización/marca en PostgreSQL, `src/lib/conectores/persistencia.ts` crea una organización inicial y su primera marca.
 4. Cifra `access_token` y `refresh_token` con **AES-256-GCM** (`src/lib/cripto.ts`) y los guarda en `credenciales_conexion` usando la `service_role` (esa tabla tiene RLS habilitado sin políticas, por lo que **nunca** es legible desde el navegador).

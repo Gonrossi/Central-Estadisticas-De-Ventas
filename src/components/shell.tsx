@@ -8,7 +8,6 @@ import {
   BarChart3,
   Check,
   ChevronsUpDown,
-  Layers,
   Megaphone,
   Menu,
   Package,
@@ -16,6 +15,7 @@ import {
   ShoppingBag,
   X,
 } from "lucide-react";
+import { LogoUnifique } from "./logo-unifique";
 import { usePanel } from "./contexto-panel";
 import { numero } from "@/lib/formato";
 import type { Moneda, Periodo } from "@/lib/metricas";
@@ -50,8 +50,8 @@ function inicialesMarca(nombre: string): string {
 
 function colorAvatar(id: string): string {
   return id === "casa-botanica"
-    ? "from-emerald-500 to-teal-600"
-    : "from-blue-500 to-indigo-600";
+    ? "from-emerald-500 to-cyan-600"
+    : "from-[#4f46e5] to-[#06b6d4]";
 }
 
 function metaRuta(pathname: string) {
@@ -83,21 +83,13 @@ export function Shell({ children }: { children: ReactNode }) {
   const actualMeta = metaRuta(pathname);
 
   return (
-    <div className="min-h-screen bg-[#f4f6fa] text-slate-900">
-      {/* Barra lateral fija en escritorio (tema oscuro elegante) */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-slate-800/80 bg-[#0b1120] text-slate-200 lg:flex">
+    <div className="min-h-screen bg-[#f5f7fb] text-slate-900">
+      {/* Barra lateral fija en escritorio (Obsidiana Unifique #090D1A) */}
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-slate-800/80 bg-[#090d1a] text-slate-200 lg:flex">
         {/* Identidad */}
         <div className="flex h-16 items-center justify-between border-b border-slate-800/80 px-5">
-          <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white shadow-sm shadow-blue-500/30">
-              <Layers className="h-4 w-4" />
-            </div>
-            <div>
-              <p className="text-sm font-semibold tracking-tight text-white">Unifica</p>
-              <p className="text-[10px] font-medium tracking-wide text-slate-400">
-                ANALÍTICA LATAM
-              </p>
-            </div>
+          <Link href="/" aria-label="Unifique Resumen">
+            <LogoUnifique tamano={34} variante="dark" subtitulo="ANALÍTICA LATAM" />
           </Link>
           <span className="rounded-full bg-indigo-500/15 px-2 py-0.5 text-[10px] font-semibold text-indigo-300 ring-1 ring-indigo-500/30">
             Agencia
@@ -197,12 +189,12 @@ export function Shell({ children }: { children: ReactNode }) {
                 }`}
               >
                 {activo ? (
-                  <span className="absolute top-2 bottom-2 left-0 w-1 rounded-r-full bg-blue-400" />
+                  <span className="absolute top-2 bottom-2 left-0 w-1 rounded-r-full bg-[#06b6d4]" />
                 ) : null}
                 <span className="flex items-center gap-2.5">
                   <Icon
                     className={`h-4 w-4 transition-colors ${
-                      activo ? "text-blue-400" : "text-slate-500 group-hover:text-slate-300"
+                      activo ? "text-[#22d3ee]" : "text-slate-500 group-hover:text-slate-300"
                     }`}
                   />
                   {label}
@@ -269,14 +261,9 @@ export function Shell({ children }: { children: ReactNode }) {
             className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"
             onClick={() => setMenuMovil(false)}
           />
-          <div className="fixed inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col bg-[#0b1120] text-slate-200 shadow-2xl">
+          <div className="fixed inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col bg-[#090d1a] text-slate-200 shadow-2xl">
             <div className="flex h-16 items-center justify-between border-b border-slate-800 px-4">
-              <div className="flex items-center gap-2.5">
-                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white">
-                  <Layers className="h-4 w-4" />
-                </div>
-                <span className="text-sm font-semibold text-white">Unifica</span>
-              </div>
+              <LogoUnifique tamano={32} variante="dark" />
               <button
                 type="button"
                 onClick={() => setMenuMovil(false)}
@@ -433,7 +420,7 @@ export function Shell({ children }: { children: ReactNode }) {
                   onClick={() => setMoneda(m)}
                   className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
                     moneda === m
-                      ? "bg-slate-950 text-white shadow-xs"
+                      ? "bg-[#4f46e5] text-white shadow-xs"
                       : "text-slate-500 hover:text-slate-800"
                   }`}
                 >
@@ -461,11 +448,11 @@ export function Shell({ children }: { children: ReactNode }) {
               key={href}
               href={href}
               className={`relative flex flex-col items-center gap-0.5 py-2 text-[10px] font-semibold transition ${
-                activo ? "text-blue-600" : "text-slate-500"
+                activo ? "text-[#4f46e5]" : "text-slate-500"
               }`}
             >
               {activo ? (
-                <span className="absolute top-0 h-0.5 w-8 rounded-full bg-blue-600" />
+                <span className="absolute top-0 h-0.5 w-8 rounded-full bg-[#4f46e5]" />
               ) : null}
               <Icon className="h-4 w-4" />
               <span>{label}</span>

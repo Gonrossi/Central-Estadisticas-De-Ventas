@@ -62,7 +62,7 @@ export default function PaginaLogin() {
             Acceso seguro con Supabase Auth
           </div>
           <h1 className="mt-2 text-xl font-bold tracking-tight text-slate-900">
-            {modo === "ingresar" ? "Ingresar a Unifica" : "Crear cuenta"}
+            {modo === "ingresar" ? "Ingresar a Unifique" : "Crear cuenta"}
           </h1>
           <p className="mt-1 text-xs text-slate-500">
             Centralizá tus cuentas de Mercado Libre, Meta Ads, GA4 y tienda propia.

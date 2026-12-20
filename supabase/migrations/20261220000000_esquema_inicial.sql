@@ -1,5 +1,5 @@
 -- =====================================================================
--- Unifica — Esquema inicial
+-- Unifique — Esquema inicial
 -- Multi-cliente (organizaciones → marcas → conexiones) + modelo unificado
 -- de ventas, publicidad y tráfico. Pensado para Supabase (PostgreSQL 15+).
 -- =====================================================================

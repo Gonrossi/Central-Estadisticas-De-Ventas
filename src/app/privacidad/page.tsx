@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { MarcoPublico } from "@/components/marco-publico";
 
 export const metadata: Metadata = {
-  title: "Política de privacidad — Unifica",
+  title: "Política de privacidad — Unifique",
   description:
     "Cómo recopilamos, protegemos y eliminamos datos conectados por OAuth desde Mercado Libre, Meta Ads, Google Analytics 4 y otras plataformas.",
 };
@@ -18,7 +18,7 @@ export default function PaginaPrivacidad() {
           Política de privacidad
         </h1>
         <p className="mt-4 text-sm leading-relaxed text-slate-600">
-          Esta Política de Privacidad explica cómo <strong>Unifica</strong> recopila, utiliza,
+          Esta Política de Privacidad explica cómo <strong>Unifique</strong> recopila, utiliza,
           almacena y protege la información obtenida cuando conectás tus cuentas de plataformas
           de comercio electrónico y publicidad (como Mercado Libre, Meta Ads, Google Analytics 4,
           Google Ads, Tiendanube, Shopify y TikTok Ads).
@@ -32,7 +32,7 @@ export default function PaginaPrivacidad() {
             <ul className="mt-2 list-disc space-y-1.5 pl-5">
               <li>
                 <strong>Datos de cuenta del usuario:</strong> correo electrónico, nombre y
-                organización/marca dentro de Unifica.
+                organización/marca dentro de Unifique.
               </li>
               <li>
                 <strong>Datos de ventas y catálogo:</strong> identificadores de órdenes, fechas,
@@ -93,7 +93,7 @@ export default function PaginaPrivacidad() {
             </h2>
             <p className="mt-2">
               Podés desconectar cualquier integración en cualquier momento desde la sección{" "}
-              <strong>Conexiones</strong> dentro de Unifica, o revocar el acceso directamente
+              <strong>Conexiones</strong> dentro de Unifique, o revocar el acceso directamente
               desde el panel de seguridad de Google, Meta, Mercado Libre, Tiendanube, Shopify o
               TikTok.
             </p>

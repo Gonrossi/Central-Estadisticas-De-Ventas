@@ -107,18 +107,18 @@ export function SerieVentasInversion({ dias, moneda }: Props) {
         {modo === "flujo" ? (
           <>
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-blue-600" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#4f46e5]" />
               Facturación bruta
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-amber-500" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#f5b800]" />
               Inversión Ads
             </span>
           </>
         ) : (
           <>
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-indigo-600" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#06b6d4]" />
               MER diario
             </span>
             <span className="flex items-center gap-1.5">
@@ -138,12 +138,12 @@ export function SerieVentasInversion({ dias, moneda }: Props) {
           <ComposedChart data={serie} margin={{ top: 8, right: 10, left: 0, bottom: 0 }}>
             <defs>
               <linearGradient id="gradFacturacion" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#2563eb" stopOpacity={0.22} />
-                <stop offset="95%" stopColor="#2563eb" stopOpacity={0.01} />
-              </linearGradient>
-              <linearGradient id="gradMer" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="5%" stopColor="#4f46e5" stopOpacity={0.22} />
                 <stop offset="95%" stopColor="#4f46e5" stopOpacity={0.01} />
+              </linearGradient>
+              <linearGradient id="gradMer" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="5%" stopColor="#06b6d4" stopOpacity={0.24} />
+                <stop offset="95%" stopColor="#06b6d4" stopOpacity={0.01} />
               </linearGradient>
             </defs>
             <CartesianGrid strokeDasharray="3 3" stroke="#eef2f6" vertical={false} />
@@ -218,7 +218,7 @@ export function SerieVentasInversion({ dias, moneda }: Props) {
                 <Area
                   type="monotone"
                   dataKey="facturacion"
-                  stroke="#2563eb"
+                  stroke="#4f46e5"
                   strokeWidth={2.25}
                   fill="url(#gradFacturacion)"
                   activeDot={{ r: 4.5, strokeWidth: 2, stroke: "#ffffff" }}
@@ -226,7 +226,7 @@ export function SerieVentasInversion({ dias, moneda }: Props) {
                 <Line
                   type="monotone"
                   dataKey="inversion"
-                  stroke="#f59e0b"
+                  stroke="#f5b800"
                   strokeWidth={2}
                   dot={false}
                   activeDot={{ r: 4, strokeWidth: 2, stroke: "#ffffff" }}
@@ -243,7 +243,7 @@ export function SerieVentasInversion({ dias, moneda }: Props) {
                 <Area
                   type="monotone"
                   dataKey="mer"
-                  stroke="#4f46e5"
+                  stroke="#06b6d4"
                   strokeWidth={2.25}
                   fill="url(#gradMer)"
                   activeDot={{ r: 4.5, strokeWidth: 2, stroke: "#ffffff" }}

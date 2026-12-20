@@ -4,7 +4,7 @@
 
 ## 1. Requisitos previos comunes (hacer primero)
 
-- [ ] **Dominio propio** con HTTPS (ej.: `unifica.app` o similar) apuntando a un deploy público en Vercel.
+- [ ] **Dominio propio** con HTTPS (ej.: `unifique.app` o similar) apuntando a un deploy público en Vercel.
 - [ ] **Email corporativo** del mismo dominio (ej.: `soporte@...` y `privacidad@...`) para recibir notificaciones de revisión.
 - [ ] **Páginas públicas activas en producción** (ya incluidas en este repositorio):
   - [ ] `/landing` — explica qué hace la app y qué datos consulta en modo solo lectura.
@@ -40,16 +40,16 @@
    - `ads_read` (lectura de métricas e Insights de campañas).
    - `business_management` (listar cuentas publicitarias vinculadas al negocio del cliente).
 5. **Screencast obligatorio para App Review:** grabar un video corto (1–2 min, en inglés o con subtítulos claros) mostrando:
-   - Inicio de sesión del usuario en Unifica.
+   - Inicio de sesión del usuario en Unifique.
    - Clic en *Conectar OAuth* en `/conexiones` → pantalla de consentimiento de Meta.
-   - Retorno a Unifica y visualización de gasto, clics y ROAS en `/publicidad`.
+   - Retorno a Unifique y visualización de gasto, clics y ROAS en `/publicidad`.
 6. **Nota técnica:** los tokens de larga duración duran ~60 días; programar recordatorio de reconexión a los 50 días.
 
 ---
 
 ## 4. Google Cloud — Google Analytics 4 (Fase 1 — camino crítico)
 
-1. Crear proyecto en [console.cloud.google.com](https://console.cloud.google.com) (ej. `unifica-prod`).
+1. Crear proyecto en [console.cloud.google.com](https://console.cloud.google.com) (ej. `unifique-prod`).
 2. Habilitar las APIs:
    - **Google Analytics Data API** (`analyticsdata.googleapis.com`)
    - **Google Analytics Admin API** (`analyticsadmin.googleapis.com`, para listar propiedades del usuario).
@@ -68,7 +68,7 @@
 
 ## 5. Google Ads API (Fase 2 — solicitar temprano)
 
-1. Crear una cuenta administradora (**Google Ads Manager / MCC**) para Unifica.
+1. Crear una cuenta administradora (**Google Ads Manager / MCC**) para Unifique.
 2. Desde el Centro de API dentro del MCC, solicitar un **Developer Token** (empieza en nivel *Test Account*).
 3. Completar el formulario de ascenso a **Basic Access** (adjuntando documento de diseño del producto, capturas de `/publicidad` y explicación de que solo se consumen reportes `GAQL` de solo lectura).
 4. Tiempo habitual de revisión: 1 a 3 semanas.

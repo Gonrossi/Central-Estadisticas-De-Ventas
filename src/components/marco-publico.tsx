@@ -1,40 +1,35 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Layers } from "lucide-react";
+import { LogoUnifique } from "./logo-unifique";
 
 export function MarcoPublico({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
-      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <div className="flex min-h-screen flex-col bg-[#f5f7fb] text-slate-900">
+      <header className="sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <Link href="/landing" className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-white">
-              <Layers className="h-4 w-4" />
-            </span>
-            <span className="text-sm font-semibold tracking-tight text-slate-900">
-              Unifica
-            </span>
+          <Link href="/landing" aria-label="Unifique Inicio">
+            <LogoUnifique tamano={34} variante="light" />
           </Link>
 
-          <nav className="flex items-center gap-4 text-xs font-medium text-slate-600 sm:gap-6">
-            <Link href="/landing" className="hover:text-slate-900">
+          <nav className="flex items-center gap-4 text-xs font-semibold text-slate-600 sm:gap-6">
+            <Link href="/landing" className="transition hover:text-slate-950">
               Producto
             </Link>
-            <Link href="/privacidad" className="hidden hover:text-slate-900 sm:inline">
+            <Link href="/privacidad" className="hidden transition hover:text-slate-950 sm:inline">
               Privacidad
             </Link>
-            <Link href="/terminos" className="hidden hover:text-slate-900 sm:inline">
+            <Link href="/terminos" className="hidden transition hover:text-slate-950 sm:inline">
               Términos
             </Link>
             <Link
               href="/login"
-              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-800 hover:bg-slate-50"
+              className="rounded-xl border border-slate-200 bg-white px-3.5 py-1.5 text-slate-800 transition hover:bg-slate-50"
             >
               Ingresar
             </Link>
             <Link
               href="/"
-              className="rounded-lg bg-slate-900 px-3 py-1.5 text-white hover:bg-slate-800"
+              className="rounded-xl bg-[#4f46e5] px-3.5 py-1.5 text-white shadow-xs transition hover:bg-[#3730a3]"
             >
               Ver demo
             </Link>
@@ -47,7 +42,7 @@ export function MarcoPublico({ children }: { children: ReactNode }) {
       <footer className="border-t border-slate-200 bg-white py-8 text-xs text-slate-500">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6">
           <p>
-            © 2026 Unifica · Analítica unificada de ventas y publicidad para Latinoamérica.
+            © 2026 Unifique · Todo tu comercio LATAM, en un solo pulso.
           </p>
           <div className="flex flex-wrap items-center gap-5">
             <Link href="/landing" className="hover:text-slate-900">
