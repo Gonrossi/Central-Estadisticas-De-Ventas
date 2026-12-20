@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8fafc;
+  --background: #f4f6fa;
   --surface: #ffffff;
   --foreground: #0f172a;
   --muted: #64748b;
@@ -16,12 +16,37 @@
   --font-mono: var(--font-geist-mono);
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  text-rendering: optimizeLegibility;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.card-elevated {
+  background: #ffffff;
+  border: 1px solid rgb(226 232 240 / 0.85);
+  box-shadow:
+    0 1px 2px rgb(15 23 42 / 0.04),
+    0 4px 12px -4px rgb(15 23 42 / 0.03);
+}
+
+.card-elevated:hover {
+  border-color: rgb(203 213 225 / 0.95);
+}
+
+.bg-hero-mesh {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(at 88% 12%, rgb(37 99 235 / 0.09) 0px, transparent 48%),
+    radial-gradient(at 14% 20%, rgb(16 185 129 / 0.08) 0px, transparent 42%),
+    radial-gradient(at 60% 85%, rgb(99 102 241 / 0.06) 0px, transparent 45%);
 }

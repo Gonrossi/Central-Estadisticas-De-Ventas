@@ -1,37 +1,62 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { DollarSign, Percent, Receipt, ShoppingBag } from "lucide-react";
 import { usePanel } from "@/components/contexto-panel";
 import { KpiCard } from "@/components/kpi-card";
 import { VentasPorCanalTiempo } from "@/components/graficos/ventas-por-canal-tiempo";
-import { COLOR_CANAL, NOMBRE_CANAL } from "@/components/etiquetas";
+import { BADGE_CANAL, COLOR_CANAL, NOMBRE_CANAL } from "@/components/etiquetas";
 import { CANALES_VENTA, type CanalVenta } from "@/lib/demo/datos";
-import { convertir } from "@/lib/metricas";
+import { convertir, variacion } from "@/lib/metricas";
 import { dinero, numero, porcentaje } from "@/lib/formato";
-import { variacion } from "@/lib/metricas";
 
 export default function PaginaVentas() {
   const { actual, anterior, moneda } = usePanel();
   const [canalActivo, setCanalActivo] = useState<CanalVenta | "todos">("todos");
 
-  const canalesFiltrados = canalActivo === "todos" ? CANALES_VENTA : [canalActivo];
+  const canalesFiltrados = useMemo(
+    () => (canalActivo === "todos" ? CANALES_VENTA : [canalActivo]),
+    [canalActivo],
+  );
 
-  const acumular = (dias: typeof actual) => {
-    let bruto = 0;
-    let neto = 0;
-    let ordenes = 0;
-    for (const d of dias) {
-      for (const c of canalesFiltrados) {
-        bruto += convertir(d.ventas[c].bruto, d, moneda);
-        neto += convertir(d.ventas[c].neto, d, moneda);
-        ordenes += d.ventas[c].ordenes;
+  const { act, ant, sparkBruto, sparkNeto, sparkOrdenes } = useMemo(() => {
+    const acumular = (dias: typeof actual) => {
+      let bruto = 0;
+      let neto = 0;
+      let ordenes = 0;
+      for (const d of dias) {
+        for (const c of canalesFiltrados) {
+          bruto += convertir(d.ventas[c].bruto, d, moneda);
+          neto += convertir(d.ventas[c].neto, d, moneda);
+          ordenes += d.ventas[c].ordenes;
+        }
       }
-    }
-    return { bruto, neto, comisiones: bruto - neto, ordenes, ticket: ordenes ? bruto / ordenes : 0 };
-  };
+      return {
+        bruto,
+        neto,
+        comisiones: bruto - neto,
+        ordenes,
+        ticket: ordenes ? bruto / ordenes : 0,
+      };
+    };
 
-  const act = acumular(actual);
-  const ant = acumular(anterior);
+    const paso = Math.max(1, Math.floor(actual.length / 22));
+    const muestra = actual.filter((_, i) => i % paso === 0 || i === actual.length - 1);
+
+    return {
+      act: acumular(actual),
+      ant: acumular(anterior),
+      sparkBruto: muestra.map((d) =>
+        canalesFiltrados.reduce((s, c) => s + convertir(d.ventas[c].bruto, d, moneda), 0),
+      ),
+      sparkNeto: muestra.map((d) =>
+        canalesFiltrados.reduce((s, c) => s + convertir(d.ventas[c].neto, d, moneda), 0),
+      ),
+      sparkOrdenes: muestra.map((d) =>
+        canalesFiltrados.reduce((s, c) => s + d.ventas[c].ordenes, 0),
+      ),
+    };
+  }, [actual, anterior, canalesFiltrados, moneda]);
 
   const totalBrutoTodos = CANALES_VENTA.reduce(
     (acc, c) =>
@@ -63,9 +88,9 @@ export default function PaginaVentas() {
         <button
           type="button"
           onClick={() => setCanalActivo("todos")}
-          className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+          className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
             canalActivo === "todos"
-              ? "bg-slate-900 text-white"
+              ? "bg-slate-950 text-white shadow-xs"
               : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
           }`}
         >
@@ -76,9 +101,9 @@ export default function PaginaVentas() {
             key={c}
             type="button"
             onClick={() => setCanalActivo(c)}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+            className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
               canalActivo === c
-                ? "bg-slate-900 text-white"
+                ? "bg-slate-950 text-white shadow-xs"
                 : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
             }`}
           >
@@ -92,45 +117,57 @@ export default function PaginaVentas() {
       </div>
 
       {/* KPIs */}
-      <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <section className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard
           titulo="Facturación bruta"
           valor={dinero(act.bruto, moneda, true)}
           delta={variacion(act.bruto, ant.bruto)}
+          icono={DollarSign}
+          tono="blue"
+          sparkline={sparkBruto}
         />
         <KpiCard
           titulo="Facturación neta"
           valor={dinero(act.neto, moneda, true)}
           delta={variacion(act.neto, ant.neto)}
-          subtitulo={`Comisiones: ${dinero(act.comisiones, moneda, true)}`}
+          subtitulo={`Comisiones: −${dinero(act.comisiones, moneda, true)}`}
+          icono={Percent}
+          tono="emerald"
+          sparkline={sparkNeto}
         />
         <KpiCard
           titulo="Órdenes pagadas"
           valor={numero(act.ordenes)}
           delta={variacion(act.ordenes, ant.ordenes)}
+          icono={ShoppingBag}
+          tono="indigo"
+          sparkline={sparkOrdenes}
         />
         <KpiCard
           titulo="Ticket promedio"
           valor={dinero(act.ticket, moneda)}
           delta={variacion(act.ticket, ant.ticket)}
+          subtitulo={canalActivo === "todos" ? "Promedio ponderado" : NOMBRE_CANAL[canalActivo]}
+          icono={Receipt}
+          tono="amber"
         />
       </section>
 
-      {/* Gráfico apilado */}
+      {/* Gráfico apilado / líneas */}
       <VentasPorCanalTiempo dias={actual} moneda={moneda} canalActivo={canalActivo} />
 
       {/* Tabla comparativa de canales */}
-      <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
+      <section className="card-elevated rounded-2xl p-4 sm:p-5">
         <div className="mb-4">
-          <h2 className="text-sm font-semibold text-slate-900">Desglose por canal de venta</h2>
-          <p className="text-xs text-slate-500">
+          <h2 className="text-sm font-semibold text-slate-950">Desglose por canal de venta</h2>
+          <p className="mt-0.5 text-xs text-slate-500">
             Comparativa de volumen, comisiones y ticket entre marketplace y tienda propia
           </p>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[600px] text-left text-xs">
+          <table className="w-full min-w-[640px] text-left text-xs">
             <thead>
-              <tr className="border-b border-slate-100 text-[11px] font-medium text-slate-500">
+              <tr className="border-b border-slate-100 text-[11px] font-semibold text-slate-500">
                 <th className="pb-2.5">Canal</th>
                 <th className="pb-2.5 text-right">Órdenes</th>
                 <th className="pb-2.5 text-right">Facturación bruta</th>
@@ -143,17 +180,19 @@ export default function PaginaVentas() {
             <tbody className="divide-y divide-slate-100 tabular-nums">
               {tablaCanales.map((f) => (
                 <tr key={f.canal} className="hover:bg-slate-50/70">
-                  <td className="py-3 font-medium text-slate-900">
-                    <span className="flex items-center gap-2">
+                  <td className="py-3">
+                    <span
+                      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ring-1 ${BADGE_CANAL[f.canal]}`}
+                    >
                       <span
-                        className="h-2.5 w-2.5 rounded-full"
+                        className="h-1.5 w-1.5 rounded-full"
                         style={{ backgroundColor: COLOR_CANAL[f.canal] }}
                       />
                       {NOMBRE_CANAL[f.canal]}
                     </span>
                   </td>
                   <td className="py-3 text-right text-slate-700">{numero(f.ordenes)}</td>
-                  <td className="py-3 text-right font-semibold text-slate-900">
+                  <td className="py-3 text-right font-bold text-slate-950">
                     {dinero(f.bruto, moneda)}
                   </td>
                   <td className="py-3 text-right text-rose-700">
@@ -162,13 +201,13 @@ export default function PaginaVentas() {
                       ({porcentaje(f.tasaComision)})
                     </span>
                   </td>
-                  <td className="py-3 text-right font-medium text-emerald-700">
+                  <td className="py-3 text-right font-semibold text-emerald-700">
                     {dinero(f.neto, moneda)}
                   </td>
                   <td className="py-3 text-right text-slate-700">
                     {dinero(f.ticket, moneda)}
                   </td>
-                  <td className="py-3 text-right font-medium text-slate-600">
+                  <td className="py-3 text-right font-semibold text-slate-700">
                     {porcentaje(f.participacion)}
                   </td>
                 </tr>
