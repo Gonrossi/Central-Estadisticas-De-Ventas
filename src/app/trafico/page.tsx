@@ -48,7 +48,7 @@ export default function PaginaTrafico() {
           delta={variacion(resumenActual.sesiones, resumenAnterior.sesiones)}
           subtitulo={`${numero(resumenActual.sesiones)} sesiones`}
           icono={Activity}
-          tono="volt"
+          tono="mint"
           sparkline={sparkSesiones}
           destacada
         />

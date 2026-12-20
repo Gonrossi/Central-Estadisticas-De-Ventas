@@ -105,7 +105,7 @@ export default function PaginaPublicidad() {
           valor={dinero(resumenActual.inversion, moneda, true)}
           delta={variacion(resumenActual.inversion, resumenAnterior.inversion)}
           icono={Megaphone}
-          tono="volt"
+          tono="mint"
           sparkline={sparkInv}
           neutro
           destacada

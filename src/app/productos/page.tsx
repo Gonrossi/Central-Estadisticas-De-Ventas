@@ -99,7 +99,7 @@ export default function PaginaProductos() {
           valor={numero(productos.length)}
           subtitulo="Publicaciones cruzadas por SKU"
           icono={Package}
-          tono="volt"
+          tono="mint"
           destacada
         />
         <KpiCard

@@ -2,7 +2,7 @@
 
 ## 1. Diagnóstico del mercado actual (el "mar de azules")
 
-Al analizar las principales plataformas de analítica e-commerce y marketing que compiten directa o indirectamente en Latinoamérica y el mercado global, aparece un patrón evidente de saturación cromática:
+Al analizar las principales plataformas de analítica e-commerce y marketing que compiten directa o indirectamente en Latinoamérica y el mercado global, aparece una fuerte saturación en tonos azules:
 
 | Plataforma | Foco | Paleta dominante | Territorio ocupado |
 |---|---|---|---|
@@ -14,19 +14,19 @@ Al analizar las principales plataformas de analítica e-commerce y marketing que
 | **Mercado Libre** | Marketplace dominante LATAM | Amarillo `#FFE600` + Azul | Amarillo |
 | **Shopify** | E-commerce propio | Verde hoja `#95BF47` | Verde clásico |
 
-**Conclusión estratégica:** usar azul o navy hace que **Unifique** se confunda con Real Trends, Nubimetrics, Triple Whale y Meta.
+## 2. Gamas recomendadas para acompañar al Violeta (sin mezclarlo con rojo ni bordó)
 
-## 2. Dirección elegida: **Violeta Eléctrico & Bordó Profundo**
+Al elegir **Violeta Eléctrico (`#7C3AED`)** como protagonista único, la teoría cromática propone tres armonías de alto impacto:
 
-Combinando la referencia de disrupción fintech en Latinoamérica (violeta de altísima recordación) con la sofisticación del **bordó profundo** y la energía de **Volt Lime** sobre **Negro Carbón**, logramos una marca llamativa, distintiva y elegante (sin rojo chillón ni azul corporativo):
+1. **Paleta A (Aplicada — Complementaria dividida): Violeta Eléctrico `#7C3AED` + Menta Eléctrica `#00E5A0` + Turquesa `#06B6D4` + Ámbar Dorado `#FFB800` sobre Obsidiana `#0B0914`.**
+   - Máxima frescura tecnológica, contraste altísimo y legibilidad impecable para dashboards financieros.
+2. **Paleta B (Alternativa en OpenPencil): Violeta `#7C3AED` + Fucsia `#EC4899` + Lima Volt `#C6FF00`.**
+   - Más extrovertida y creativa, pensada para agencias y marcas DTC.
+3. **Paleta C (Alternativa en OpenPencil): Violeta `#6D28D9` + Dorado `#F5B800` + Turquesa `#22D3EE`.**
+   - Más cálida y editorial, con puente directo hacia el ecosistema de Mercado Libre.
 
-- **Primario protagonista:** **Violeta Eléctrico (`#7C3AED`)** y **Púrpura Vivo (`#9333EA`)** — vibrante, tecnológico y altamente memorable.
-- **Secundario de prestigio:** **Bordó Profundo (`#881337`)** y **Vino Ciruela (`#9D174D`)** — aporta peso editorial, elegancia y contraste cálido para inversión publicitaria y acentos.
-- **Acento de precisión en vivo:** **Volt Lime (`#C6FF00`)** sobre **Negro Carbón (`#0A0A0F`)** (contraste > 15:1) para cifras vivas y crecimiento positivo.
-- **Canvas claro:** **Lavanda Marfil (`#F8F7FA`)** con bordes **Bruma (`#E6E3EC`)**.
+## 3. Logotipo "Nexo U"
 
-## 3. Logotipo: "Nexo U"
-
-- **Bloque principal Violeta Eléctrico → Bordó (`#A855F7` → `#7C3AED` → `#881337`):** representa la tecnología analítica y la convergencia multicanal.
-- **Ala derecha Bordó / Vino (`#BE185D` → `#881337`):** solidez comercial y rentabilidad sostenida.
-- **Chispa superior Volt Lime (`#C6FF00`):** punto vivo donde todos los canales se consolidan en MER real.
+- **Bloque principal Violeta (`#A78BFA` → `#7C3AED` → `#5B21B6`):** núcleo analítico que unifica todos los canales.
+- **Ala derecha Menta Eléctrica (`#00E5A0` → `#06B6D4`):** crecimiento, retorno y datos en vivo.
+- **Chispa superior Ámbar Dorado (`#FFB800`):** punto de rentabilidad LATAM.

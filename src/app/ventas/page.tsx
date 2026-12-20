@@ -123,7 +123,7 @@ export default function PaginaVentas() {
           valor={dinero(act.bruto, moneda, true)}
           delta={variacion(act.bruto, ant.bruto)}
           icono={DollarSign}
-          tono="volt"
+          tono="mint"
           sparkline={sparkBruto}
           destacada
         />

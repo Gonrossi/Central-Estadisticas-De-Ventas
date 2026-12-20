@@ -50,8 +50,8 @@ function inicialesMarca(nombre: string): string {
 
 function colorAvatar(id: string): string {
   return id === "casa-botanica"
-    ? "from-emerald-500 to-[#c6ff00] text-[#0a0a0f]"
-    : "from-[#7c3aed] to-[#881337] text-white";
+    ? "from-[#00e5a0] to-[#06b6d4] text-[#0b0914]"
+    : "from-[#7c3aed] to-[#06b6d4] text-white";
 }
 
 function metaRuta(pathname: string) {
@@ -83,22 +83,22 @@ export function Shell({ children }: { children: ReactNode }) {
   const actualMeta = metaRuta(pathname);
 
   return (
-    <div className="min-h-screen bg-[#f8f7fa] text-[#0a0a0f]">
-      {/* Barra lateral fija en escritorio (Negro Carbón #0A0A0F) */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-[#262135] bg-[#0a0a0f] text-zinc-200 lg:flex">
+    <div className="min-h-screen bg-[#f9f8fc] text-[#0b0914]">
+      {/* Barra lateral fija en escritorio (Obsidiana Nocturna #0B0914) */}
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-[#241e3b] bg-[#0b0914] text-zinc-200 lg:flex">
         {/* Identidad */}
-        <div className="flex h-16 items-center justify-between border-b border-[#262135] px-5">
+        <div className="flex h-16 items-center justify-between border-b border-[#241e3b] px-5">
           <Link href="/" aria-label="Unifique Resumen">
             <LogoUnifique tamano={36} variante="dark" subtitulo="LATAM COMMERCE" />
           </Link>
-          <span className="rounded-full bg-[#c6ff00] px-2 py-0.5 text-[10px] font-extrabold text-[#0a0a0f]">
+          <span className="rounded-full bg-[#00e5a0] px-2 py-0.5 text-[10px] font-extrabold text-[#0b0914]">
             PRO
           </span>
         </div>
 
         {/* Selector interactivo de marca */}
-        <div className="relative border-b border-[#262135] p-3.5">
-          <p className="px-1 text-[10px] font-bold uppercase tracking-wider text-[#716b82]">
+        <div className="relative border-b border-[#241e3b] p-3.5">
+          <p className="px-1 text-[10px] font-bold uppercase tracking-wider text-[#70688a]">
             Marca activa
           </p>
           <button
@@ -106,7 +106,7 @@ export function Shell({ children }: { children: ReactNode }) {
             onClick={() => setSelectorAbierto((prev) => !prev)}
             aria-expanded={selectorAbierto}
             aria-label="Cambiar marca activa"
-            className="mt-1.5 flex w-full items-center justify-between gap-2 rounded-xl border border-[#262135] bg-[#16141f] px-2.5 py-2 text-left transition hover:border-[#3d3554] hover:bg-[#1f1a2e]"
+            className="mt-1.5 flex w-full items-center justify-between gap-2 rounded-xl border border-[#2a2245] bg-[#161226] px-2.5 py-2 text-left transition hover:border-[#3d3263] hover:bg-[#1e1833]"
           >
             <span className="flex min-w-0 items-center gap-2.5">
               <span
@@ -162,7 +162,7 @@ export function Shell({ children }: { children: ReactNode }) {
                           </span>
                         </span>
                       </span>
-                      {activa ? <Check className="h-3.5 w-3.5 shrink-0 text-[#c6ff00]" /> : null}
+                      {activa ? <Check className="h-3.5 w-3.5 shrink-0 text-[#00e5a0]" /> : null}
                     </button>
                   );
                 })}
@@ -189,18 +189,18 @@ export function Shell({ children }: { children: ReactNode }) {
                 }`}
               >
                 {activo ? (
-                  <span className="absolute top-2 bottom-2 left-0 w-1 rounded-r-full bg-[#c6ff00]" />
+                  <span className="absolute top-2 bottom-2 left-0 w-1 rounded-r-full bg-[#00e5a0]" />
                 ) : null}
                 <span className="flex items-center gap-2.5">
                   <Icon
                     className={`h-4 w-4 transition-colors ${
-                      activo ? "text-[#c6ff00]" : "text-zinc-500 group-hover:text-zinc-300"
+                      activo ? "text-[#00e5a0]" : "text-zinc-500 group-hover:text-zinc-300"
                     }`}
                   />
                   {label}
                 </span>
                 {href === "/conexiones" && conexionesAlerta > 0 ? (
-                  <span className="rounded-full bg-[#9d174d] px-1.5 py-0.5 text-[10px] font-extrabold text-white">
+                  <span className="rounded-full bg-[#ffb800] px-1.5 py-0.5 text-[10px] font-extrabold text-[#0b0914]">
                     {conexionesAlerta}
                   </span>
                 ) : null}
@@ -215,10 +215,10 @@ export function Shell({ children }: { children: ReactNode }) {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#c6ff00] opacity-60" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#c6ff00]" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#00e5a0] opacity-60" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#00e5a0]" />
                 </span>
-                <p className="text-xs font-bold text-[#c6ff00]">
+                <p className="text-xs font-bold text-[#00e5a0]">
                   {conexionesActivas} fuentes en vivo
                 </p>
               </div>
@@ -300,7 +300,7 @@ export function Shell({ children }: { children: ReactNode }) {
                           <span className="block text-[10px] text-zinc-400">{m.rubro}</span>
                         </span>
                       </span>
-                      {activa ? <Check className="h-3.5 w-3.5 text-[#c6ff00]" /> : null}
+                      {activa ? <Check className="h-3.5 w-3.5 text-[#00e5a0]" /> : null}
                     </button>
                   );
                 })}
@@ -320,11 +320,11 @@ export function Shell({ children }: { children: ReactNode }) {
                     }`}
                   >
                     <span className="flex items-center gap-2.5">
-                      <Icon className={`h-4 w-4 ${activo ? "text-[#c6ff00]" : ""}`} />
+                      <Icon className={`h-4 w-4 ${activo ? "text-[#00e5a0]" : ""}`} />
                       {label}
                     </span>
                     {href === "/conexiones" && conexionesAlerta > 0 ? (
-                      <span className="rounded-full bg-[#9d174d] px-1.5 py-0.5 text-[10px] font-extrabold text-white">
+                      <span className="rounded-full bg-[#ffb800] px-1.5 py-0.5 text-[10px] font-extrabold text-[#0b0914]">
                         {conexionesAlerta}
                       </span>
                     ) : null}
@@ -433,7 +433,7 @@ export function Shell({ children }: { children: ReactNode }) {
       {/* Barra inferior fija oscura en móvil */}
       <nav
         aria-label="Navegación móvil"
-        className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-zinc-800 bg-[#0a0a0d]/95 backdrop-blur-md lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-[#241e3b] bg-[#0b0914]/95 backdrop-blur-md lg:hidden"
       >
         {NAV_ITEMS.slice(0, 5).map(({ href, label, icon: Icon }) => {
           const activo = pathname === href;
@@ -442,11 +442,11 @@ export function Shell({ children }: { children: ReactNode }) {
               key={href}
               href={href}
               className={`relative flex flex-col items-center gap-0.5 py-2.5 text-[10px] font-bold transition ${
-                activo ? "text-[#c6ff00]" : "text-zinc-400"
+                activo ? "text-[#00e5a0]" : "text-zinc-400"
               }`}
             >
               {activo ? (
-                <span className="absolute top-0 h-0.5 w-8 rounded-full bg-[#c6ff00]" />
+                <span className="absolute top-0 h-0.5 w-8 rounded-full bg-[#00e5a0]" />
               ) : null}
               <Icon className="h-4 w-4" />
               <span>{label}</span>

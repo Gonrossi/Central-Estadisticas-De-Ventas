@@ -92,7 +92,7 @@ export function SerieVentasInversion({ dias, moneda }: Props) {
               onClick={() => setModo("mer")}
               className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
                 modo === "mer"
-                  ? "bg-[#881337] text-white shadow-xs"
+                  ? "bg-[#0b0914] text-[#00e5a0] shadow-xs"
                   : "text-[#716b82] hover:text-[#0a0a0f]"
               }`}
             >
@@ -111,14 +111,14 @@ export function SerieVentasInversion({ dias, moneda }: Props) {
               Facturación bruta
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#881337]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#06b6d4]" />
               Inversión Ads
             </span>
           </>
         ) : (
           <>
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#9333ea]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#00e5a0]" />
               MER diario
             </span>
             <span className="flex items-center gap-1.5">
@@ -142,8 +142,8 @@ export function SerieVentasInversion({ dias, moneda }: Props) {
                 <stop offset="95%" stopColor="#7c3aed" stopOpacity={0.01} />
               </linearGradient>
               <linearGradient id="gradMer" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#9d174d" stopOpacity={0.24} />
-                <stop offset="95%" stopColor="#9d174d" stopOpacity={0.01} />
+                <stop offset="5%" stopColor="#00e5a0" stopOpacity={0.28} />
+                <stop offset="95%" stopColor="#00e5a0" stopOpacity={0.01} />
               </linearGradient>
             </defs>
             <CartesianGrid strokeDasharray="3 3" stroke="#f2eff7" vertical={false} />
@@ -188,10 +188,10 @@ export function SerieVentasInversion({ dias, moneda }: Props) {
                       </p>
                       <p className="flex items-center justify-between gap-5">
                         <span className="flex items-center gap-1.5 text-zinc-300">
-                          <span className="h-2 w-2 rounded-full bg-[#be185d]" />
+                          <span className="h-2 w-2 rounded-full bg-[#06b6d4]" />
                           Inversión Ads
                         </span>
-                        <span className="font-semibold text-pink-300">
+                        <span className="font-semibold text-cyan-300">
                           {dinero(punto.inversion, moneda)}
                         </span>
                       </p>
@@ -203,7 +203,7 @@ export function SerieVentasInversion({ dias, moneda }: Props) {
                       </p>
                       <p className="flex items-center justify-between gap-5 border-t border-[#262135] pt-1.5">
                         <span className="text-zinc-300">MER del día</span>
-                        <span className="font-extrabold text-[#c6ff00]">
+                        <span className="font-extrabold text-[#00e5a0]">
                           {decimal(punto.mer)}x
                         </span>
                       </p>
@@ -226,7 +226,7 @@ export function SerieVentasInversion({ dias, moneda }: Props) {
                 <Line
                   type="monotone"
                   dataKey="inversion"
-                  stroke="#881337"
+                  stroke="#06b6d4"
                   strokeWidth={2.2}
                   dot={false}
                   activeDot={{ r: 4, strokeWidth: 2, stroke: "#ffffff" }}
@@ -236,14 +236,14 @@ export function SerieVentasInversion({ dias, moneda }: Props) {
               <>
                 <ReferenceLine
                   y={merPromedio}
-                  stroke="#716b82"
+                  stroke="#70688a"
                   strokeDasharray="4 4"
                   strokeWidth={1.5}
                 />
                 <Area
                   type="monotone"
                   dataKey="mer"
-                  stroke="#9d174d"
+                  stroke="#00c48c"
                   strokeWidth={2.5}
                   fill="url(#gradMer)"
                   activeDot={{ r: 5, strokeWidth: 2, stroke: "#ffffff" }}

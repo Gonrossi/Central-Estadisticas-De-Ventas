@@ -99,14 +99,14 @@ export default function PaginaResumen() {
         </div>
         <Link
           href="/conexiones"
-          className="inline-flex items-center gap-1 rounded-lg bg-[#0a0a0f] px-3 py-1 text-[11px] font-bold text-[#c6ff00] transition hover:bg-[#1f1a2e]"
+          className="inline-flex items-center gap-1 rounded-lg bg-[#0b0914] px-3 py-1 text-[11px] font-bold text-[#00e5a0] transition hover:bg-[#1e1833]"
         >
           Conectar cuentas reales
           <ArrowRight className="h-3 w-3" />
         </Link>
       </div>
 
-      {/* KPIs ejecutivos con tarjeta protagonista Carbón + Volt */}
+      {/* KPIs ejecutivos con tarjeta protagonista Obsidiana + Menta */}
       <section className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard
           titulo="Facturación total"
@@ -114,7 +114,7 @@ export default function PaginaResumen() {
           delta={variacion(resumenActual.facturacion, resumenAnterior.facturacion)}
           subtitulo={`Neta: ${dinero(resumenActual.neto, moneda, true)}`}
           icono={DollarSign}
-          tono="volt"
+          tono="mint"
           sparkline={sparklines.fact}
           destacada
         />
@@ -124,7 +124,7 @@ export default function PaginaResumen() {
           delta={variacion(resumenActual.inversion, resumenAnterior.inversion)}
           subtitulo="Meta + Google Ads + TikTok"
           icono={Megaphone}
-          tono="bordo"
+          tono="teal"
           sparkline={sparklines.inv}
           neutro
         />
