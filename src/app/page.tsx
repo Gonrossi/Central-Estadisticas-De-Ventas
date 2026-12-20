@@ -86,20 +86,20 @@ export default function PaginaResumen() {
   return (
     <div className="space-y-5">
       {/* Tira compacta de estado */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#ffd6cd] bg-gradient-to-r from-[#fff1ee] via-[#fff7f5] to-white px-4 py-2.5 text-xs text-zinc-700">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#ddd6fe] bg-gradient-to-r from-[#f3eeff] via-[#faf7ff] to-white px-4 py-2.5 text-xs text-[#3f3b4d]">
         <div className="flex items-center gap-2">
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#ff3b1d] text-white">
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#7c3aed] text-white">
             <Sparkles className="h-3.5 w-3.5" />
           </span>
           <span>
-            <strong className="text-[#0a0a0d]">Datos de demostración</strong> de{" "}
-            <strong className="text-[#0a0a0d]">{marca.nombre}</strong>{" "}
+            <strong className="text-[#0a0a0f]">Datos de demostración</strong> de{" "}
+            <strong className="text-[#0a0a0f]">{marca.nombre}</strong>{" "}
             ({moneda === "USD" ? "convertido al TC diario" : "en ARS nominales"}).
           </span>
         </div>
         <Link
           href="/conexiones"
-          className="inline-flex items-center gap-1 rounded-lg bg-[#0a0a0d] px-3 py-1 text-[11px] font-bold text-[#c6ff00] transition hover:bg-zinc-800"
+          className="inline-flex items-center gap-1 rounded-lg bg-[#0a0a0f] px-3 py-1 text-[11px] font-bold text-[#c6ff00] transition hover:bg-[#1f1a2e]"
         >
           Conectar cuentas reales
           <ArrowRight className="h-3 w-3" />
@@ -124,7 +124,7 @@ export default function PaginaResumen() {
           delta={variacion(resumenActual.inversion, resumenAnterior.inversion)}
           subtitulo="Meta + Google Ads + TikTok"
           icono={Megaphone}
-          tono="flame"
+          tono="bordo"
           sparkline={sparklines.inv}
           neutro
         />
@@ -134,7 +134,7 @@ export default function PaginaResumen() {
           delta={variacion(resumenActual.mer, resumenAnterior.mer)}
           subtitulo="Facturación / inversión total"
           icono={TrendingUp}
-          tono="vermilion"
+          tono="violet"
           sparkline={sparklines.mer}
         />
         <KpiCard
@@ -244,7 +244,7 @@ export default function PaginaResumen() {
               </div>
               <Link
                 href="/publicidad"
-                className="text-xs font-bold text-[#ff3b1d] hover:underline"
+                className="text-xs font-bold text-[#7c3aed] hover:underline"
               >
                 Ver campañas →
               </Link>
@@ -342,7 +342,7 @@ export default function PaginaResumen() {
               </div>
               <Link
                 href="/productos"
-                className="text-xs font-bold text-[#ff3b1d] hover:underline"
+                className="text-xs font-bold text-[#7c3aed] hover:underline"
               >
                 Ver catálogo →
               </Link>
@@ -427,7 +427,7 @@ export default function PaginaResumen() {
             </span>
             <Link
               href="/trafico"
-              className="font-bold text-[#ff3b1d] hover:underline tabular-nums"
+              className="font-bold text-[#7c3aed] hover:underline tabular-nums"
             >
               Conv. web: {porcentaje(resumenActual.conversion)} →
             </Link>

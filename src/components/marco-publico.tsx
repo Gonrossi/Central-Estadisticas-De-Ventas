@@ -4,8 +4,8 @@ import { LogoUnifique } from "./logo-unifique";
 
 export function MarcoPublico({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-col bg-[#f8f7f4] text-[#0a0a0d]">
-      <header className="sticky top-0 z-20 border-b border-zinc-800 bg-[#0a0a0d]/95 backdrop-blur-md">
+    <div className="flex min-h-screen flex-col bg-[#f8f7fa] text-[#0a0a0f]">
+      <header className="sticky top-0 z-20 border-b border-[#262135] bg-[#0a0a0f]/95 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <Link href="/landing" aria-label="Unifique Inicio">
             <LogoUnifique tamano={36} variante="dark" />

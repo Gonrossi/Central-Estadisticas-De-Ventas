@@ -5,9 +5,8 @@ import { ArrowDownRight, ArrowUpRight, Minus, type LucideIcon } from "lucide-rea
 import { porcentaje } from "@/lib/formato";
 
 export type TonoKpi =
-  | "vermilion"
-  | "magenta"
-  | "flame"
+  | "violet"
+  | "bordo"
   | "volt"
   | "emerald"
   | "blue"
@@ -17,10 +16,9 @@ export type TonoKpi =
   | "slate";
 
 const ESTILOS_ICONO: Record<TonoKpi, string> = {
-  vermilion: "bg-[#fff1ee] text-[#ff3b1d] ring-1 ring-[#ffd6cd]",
-  magenta: "bg-[#fff0f6] text-[#ff1a6c] ring-1 ring-[#ffcce0]",
-  flame: "bg-orange-50 text-[#ff6a00] ring-1 ring-orange-200/70",
-  volt: "bg-[#c6ff00] text-[#0a0a0d] ring-1 ring-[#a3e635]",
+  violet: "bg-[#f3eeff] text-[#7c3aed] ring-1 ring-[#ddd6fe]",
+  bordo: "bg-[#fdf2f6] text-[#881337] ring-1 ring-[#fbcfe8]",
+  volt: "bg-[#c6ff00] text-[#0a0a0f] ring-1 ring-[#a3e635]",
   emerald: "bg-emerald-50 text-emerald-600 ring-1 ring-emerald-200/70",
   blue: "bg-blue-50 text-blue-600 ring-1 ring-blue-100",
   indigo: "bg-indigo-50 text-indigo-600 ring-1 ring-indigo-100",
@@ -30,15 +28,14 @@ const ESTILOS_ICONO: Record<TonoKpi, string> = {
 };
 
 const COLOR_SPARKLINE: Record<TonoKpi, string> = {
-  vermilion: "#ff3b1d",
-  magenta: "#ff1a6c",
-  flame: "#ff6a00",
+  violet: "#7c3aed",
+  bordo: "#881337",
   volt: "#c6ff00",
   emerald: "#10b981",
   blue: "#2563eb",
   indigo: "#4f46e5",
   amber: "#f5b800",
-  rose: "#f43f5e",
+  rose: "#9d174d",
   slate: "#52525b",
 };
 
@@ -97,7 +94,7 @@ interface Props {
   icono?: LucideIcon;
   tono?: TonoKpi;
   sparkline?: number[];
-  /** Tarjeta protagonista en Negro Carbón con acento Volt Lime. */
+  /** Tarjeta protagonista en Negro Carbón con acento Volt Lime y Violeta. */
   destacada?: boolean;
 }
 
@@ -109,7 +106,7 @@ export function KpiCard({
   invertirColor = false,
   neutro = false,
   icono: Icono,
-  tono = "vermilion",
+  tono = "violet",
   sparkline,
   destacada = false,
 }: Props) {
@@ -118,19 +115,19 @@ export function KpiCard({
   const negativo = (delta ?? 0) < -0.001;
 
   let badgeTono = destacada
-    ? "bg-zinc-800 text-zinc-200 ring-1 ring-zinc-700"
-    : "bg-zinc-100 text-zinc-600 ring-1 ring-zinc-200/70";
+    ? "bg-[#1f1a2e] text-zinc-200 ring-1 ring-[#352c4d]"
+    : "bg-[#f2eff7] text-[#524c63] ring-1 ring-[#e6e3ec]";
   if (!neutro && tieneDelta) {
     const bueno = invertirColor ? negativo : positivo;
     const malo = invertirColor ? positivo : negativo;
     if (bueno) {
       badgeTono = destacada
-        ? "bg-[#c6ff00] text-[#0a0a0d] font-extrabold"
+        ? "bg-[#c6ff00] text-[#0a0a0f] font-extrabold"
         : "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/70";
     } else if (malo) {
       badgeTono = destacada
-        ? "bg-[#ff3b1d]/20 text-[#ff8a75] ring-1 ring-[#ff3b1d]/40"
-        : "bg-rose-50 text-rose-700 ring-1 ring-rose-200/70";
+        ? "bg-[#881337]/40 text-pink-200 ring-1 ring-[#9d174d]/60"
+        : "bg-[#fdf2f6] text-[#881337] ring-1 ring-[#fbcfe8]";
     }
   }
 
@@ -140,8 +137,8 @@ export function KpiCard({
     <div
       className={`group rounded-2xl p-4 transition-all duration-150 sm:p-5 ${
         destacada
-          ? "border border-zinc-800 bg-[#0a0a0d] text-white shadow-lg shadow-black/15"
-          : "card-elevated text-[#0a0a0d]"
+          ? "border border-[#2d2640] bg-[#0a0a0f] text-white shadow-lg shadow-[#16141f]/25"
+          : "card-elevated text-[#0a0a0f]"
       }`}
     >
       <div className="flex items-center justify-between gap-2">
@@ -150,7 +147,7 @@ export function KpiCard({
             <span
               className={`flex h-7 w-7 items-center justify-center rounded-lg ${
                 destacada
-                  ? "bg-[#ff3b1d]/20 text-[#ff5a3c] ring-1 ring-[#ff3b1d]/35"
+                  ? "bg-[#7c3aed]/25 text-[#c084fc] ring-1 ring-[#7c3aed]/40"
                   : ESTILOS_ICONO[tono]
               }`}
             >
@@ -159,7 +156,7 @@ export function KpiCard({
           ) : null}
           <p
             className={`text-xs font-semibold ${
-              destacada ? "text-zinc-400" : "text-zinc-500"
+              destacada ? "text-[#b4aec7]" : "text-[#716b82]"
             }`}
           >
             {titulo}
@@ -187,9 +184,9 @@ export function KpiCard({
         className={`mt-3 text-2xl font-black tracking-tight tabular-nums ${
           destacada
             ? "text-white"
-            : tono === "vermilion"
-              ? "text-[#ff3b1d]"
-              : "text-[#0a0a0d]"
+            : tono === "violet"
+              ? "text-[#7c3aed]"
+              : "text-[#0a0a0f]"
         }`}
       >
         {valor}
@@ -199,7 +196,7 @@ export function KpiCard({
         <div className="mt-2 flex items-end justify-between gap-2">
           <p
             className={`min-w-0 text-[11px] leading-snug tabular-nums ${
-              destacada ? "text-zinc-400" : "text-zinc-500"
+              destacada ? "text-[#b4aec7]" : "text-[#716b82]"
             }`}
           >
             {subtitulo ?? "\u00A0"}

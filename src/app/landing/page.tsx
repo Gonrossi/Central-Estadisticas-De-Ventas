@@ -5,10 +5,10 @@ import {
   BarChart3,
   Building2,
   Check,
-  Flame,
   Globe2,
   Layers,
   Lock,
+  Sparkles,
   TrendingUp,
 } from "lucide-react";
 import { MarcoPublico } from "@/components/marco-publico";
@@ -79,20 +79,20 @@ const PLANES = [
 export default function PaginaLanding() {
   return (
     <MarcoPublico>
-      {/* Hero oscuro de alto impacto (Carbón + Bermellón + Volt) */}
-      <section className="bg-hero-carbon border-b border-zinc-800 text-white">
+      {/* Hero oscuro de alto impacto (Carbón + Violeta + Bordó + Volt) */}
+      <section className="bg-hero-carbon border-b border-[#262135] text-white">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-22">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ff3b1d]/45 bg-[#ff3b1d]/15 px-3 py-1 text-[11px] font-extrabold tracking-wide text-[#ff8a75]">
-                <Flame className="h-3.5 w-3.5 text-[#ff3b1d]" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#9d174d]/60 bg-[#881337]/30 px-3 py-1 text-[11px] font-extrabold tracking-wide text-pink-200">
+                <Sparkles className="h-3.5 w-3.5 text-[#c6ff00]" />
                 OAUTH OFICIAL · SOLO LECTURA · HECHO PARA LATAM
               </span>
               <h1 className="mt-5 text-3xl font-black tracking-tight text-white sm:text-5xl sm:leading-[1.06]">
                 Todas tus ventas y tu pauta de LATAM en un solo pulso
                 <span className="text-[#c6ff00]">.</span>
               </h1>
-              <p className="mt-4 text-base leading-relaxed text-zinc-400 sm:text-lg">
+              <p className="mt-4 text-base leading-relaxed text-[#b4aec7] sm:text-lg">
                 <strong className="text-white">Unifique</strong> centraliza{" "}
                 <strong className="text-zinc-200">
                   Mercado Libre, Meta Ads, Google Analytics 4, Google Ads, Tiendanube, Shopify y
@@ -103,14 +103,14 @@ export default function PaginaLanding() {
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
                   href="/"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#ff3b1d] px-5 py-3 text-sm font-extrabold text-white shadow-lg shadow-[#ff3b1d]/25 transition hover:bg-[#dc260a]"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#7c3aed] px-5 py-3 text-sm font-extrabold text-white shadow-lg shadow-[#7c3aed]/30 transition hover:bg-[#6d28d9]"
                 >
                   Explorar panel interactivo
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/login"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#c6ff00] px-5 py-3 text-sm font-extrabold text-[#0a0a0d] transition hover:bg-[#d8ff4d]"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#c6ff00] px-5 py-3 text-sm font-extrabold text-[#0a0a0f] transition hover:bg-[#d8ff4d]"
                 >
                   Ingresar o crear cuenta
                 </Link>
@@ -119,34 +119,34 @@ export default function PaginaLanding() {
 
             {/* Tarjeta visual de muestra del panel */}
             <div className="lg:col-span-5">
-              <div className="rounded-2xl border border-zinc-800 bg-[#15151b] p-5 text-zinc-100 shadow-2xl shadow-black/50">
-                <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
+              <div className="rounded-2xl border border-[#2d2640] bg-[#16141f] p-5 text-zinc-100 shadow-2xl shadow-black/50">
+                <div className="flex items-center justify-between border-b border-[#262135] pb-3">
                   <div className="flex items-center gap-2">
                     <span className="h-2.5 w-2.5 rounded-full bg-[#c6ff00]" />
                     <span className="text-xs font-extrabold tracking-wide text-[#c6ff00]">
                       UNIFIQUE EN VIVO · 30D
                     </span>
                   </div>
-                  <span className="rounded-md bg-zinc-800 px-2 py-0.5 text-[10px] font-bold text-zinc-300">
+                  <span className="rounded-md bg-[#262135] px-2 py-0.5 text-[10px] font-bold text-zinc-300">
                     ARS / USD
                   </span>
                 </div>
 
                 <div className="mt-4 grid grid-cols-2 gap-3 tabular-nums">
-                  <div className="rounded-xl border border-zinc-800 bg-[#0a0a0d] p-3.5">
-                    <p className="text-[11px] font-medium text-zinc-400">Facturación total</p>
+                  <div className="rounded-xl border border-[#262135] bg-[#0a0a0f] p-3.5">
+                    <p className="text-[11px] font-medium text-[#b4aec7]">Facturación total</p>
                     <p className="mt-1 text-xl font-black text-white">US$ 93,1 k</p>
                     <p className="mt-0.5 text-[11px] font-extrabold text-[#c6ff00]">
                       +12,4% vs. anterior
                     </p>
                   </div>
-                  <div className="rounded-xl border border-zinc-800 bg-[#0a0a0d] p-3.5">
-                    <p className="text-[11px] font-medium text-zinc-400">MER global</p>
-                    <p className="mt-1 flex items-center gap-1 text-xl font-black text-[#ff3b1d]">
+                  <div className="rounded-xl border border-[#262135] bg-[#0a0a0f] p-3.5">
+                    <p className="text-[11px] font-medium text-[#b4aec7]">MER global</p>
+                    <p className="mt-1 flex items-center gap-1 text-xl font-black text-[#c084fc]">
                       8,24x
                       <TrendingUp className="h-4 w-4" />
                     </p>
-                    <p className="mt-0.5 text-[11px] text-zinc-400">Ventas / Ads totales</p>
+                    <p className="mt-0.5 text-[11px] text-[#b4aec7]">Ventas / Ads totales</p>
                   </div>
                 </div>
 
@@ -223,7 +223,7 @@ export default function PaginaLanding() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 text-xs font-extrabold text-[#ff3b1d]">
+              <div className="inline-flex items-center gap-2 text-xs font-extrabold text-[#881337]">
                 <Lock className="h-4 w-4" />
                 SEGURIDAD Y PRIVACIDAD POR DISEÑO
               </div>
@@ -271,22 +271,22 @@ export default function PaginaLanding() {
               key={plan.nombre}
               className={`flex flex-col justify-between rounded-2xl border p-6 ${
                 plan.destacado
-                  ? "border-[#ff3b1d]/50 bg-[#0a0a0d] text-white shadow-xl shadow-black/20"
-                  : "card-elevated text-[#0a0a0d]"
+                  ? "border-[#7c3aed]/60 bg-[#0a0a0f] text-white shadow-xl shadow-black/20"
+                  : "card-elevated text-[#0a0a0f]"
               }`}
             >
               <div>
                 <div className="flex items-center justify-between">
                   <h3 className="text-lg font-black">{plan.nombre}</h3>
                   {plan.destacado ? (
-                    <span className="rounded-full bg-[#c6ff00] px-2.5 py-0.5 text-[10px] font-extrabold text-[#0a0a0d]">
+                    <span className="rounded-full bg-[#c6ff00] px-2.5 py-0.5 text-[10px] font-extrabold text-[#0a0a0f]">
                       POPULAR
                     </span>
                   ) : null}
                 </div>
                 <p
                   className={`mt-1 text-xs ${
-                    plan.destacado ? "text-zinc-400" : "text-zinc-500"
+                    plan.destacado ? "text-[#b4aec7]" : "text-[#716b82]"
                   }`}
                 >
                   {plan.publico}
@@ -296,7 +296,7 @@ export default function PaginaLanding() {
                     <li key={item} className="flex items-start gap-2">
                       <Check
                         className={`mt-0.5 h-4 w-4 shrink-0 ${
-                          plan.destacado ? "text-[#c6ff00]" : "text-[#ff3b1d]"
+                          plan.destacado ? "text-[#c6ff00]" : "text-[#7c3aed]"
                         }`}
                       />
                       <span>{item}</span>
@@ -308,8 +308,8 @@ export default function PaginaLanding() {
                 href="/"
                 className={`mt-6 inline-flex justify-center rounded-xl px-4 py-2.5 text-xs font-extrabold transition ${
                   plan.destacado
-                    ? "bg-[#ff3b1d] text-white hover:bg-[#dc260a]"
-                    : "bg-[#0a0a0d] text-white hover:bg-zinc-800"
+                    ? "bg-[#7c3aed] text-white hover:bg-[#6d28d9]"
+                    : "bg-[#0a0a0f] text-white hover:bg-[#1f1a2e]"
                 }`}
               >
                 Probar demo

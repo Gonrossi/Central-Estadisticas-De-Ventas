@@ -50,8 +50,8 @@ function inicialesMarca(nombre: string): string {
 
 function colorAvatar(id: string): string {
   return id === "casa-botanica"
-    ? "from-emerald-500 to-[#c6ff00] text-[#0a0a0d]"
-    : "from-[#ff3b1d] to-[#ff1a6c] text-white";
+    ? "from-emerald-500 to-[#c6ff00] text-[#0a0a0f]"
+    : "from-[#7c3aed] to-[#881337] text-white";
 }
 
 function metaRuta(pathname: string) {
@@ -83,22 +83,22 @@ export function Shell({ children }: { children: ReactNode }) {
   const actualMeta = metaRuta(pathname);
 
   return (
-    <div className="min-h-screen bg-[#f8f7f4] text-[#0a0a0d]">
-      {/* Barra lateral fija en escritorio (Negro Carbón #0A0A0D) */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-zinc-800/90 bg-[#0a0a0d] text-zinc-200 lg:flex">
+    <div className="min-h-screen bg-[#f8f7fa] text-[#0a0a0f]">
+      {/* Barra lateral fija en escritorio (Negro Carbón #0A0A0F) */}
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-[#262135] bg-[#0a0a0f] text-zinc-200 lg:flex">
         {/* Identidad */}
-        <div className="flex h-16 items-center justify-between border-b border-zinc-800/90 px-5">
+        <div className="flex h-16 items-center justify-between border-b border-[#262135] px-5">
           <Link href="/" aria-label="Unifique Resumen">
             <LogoUnifique tamano={36} variante="dark" subtitulo="LATAM COMMERCE" />
           </Link>
-          <span className="rounded-full bg-[#c6ff00] px-2 py-0.5 text-[10px] font-extrabold text-[#0a0a0d]">
+          <span className="rounded-full bg-[#c6ff00] px-2 py-0.5 text-[10px] font-extrabold text-[#0a0a0f]">
             PRO
           </span>
         </div>
 
         {/* Selector interactivo de marca */}
-        <div className="relative border-b border-zinc-800/90 p-3.5">
-          <p className="px-1 text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+        <div className="relative border-b border-[#262135] p-3.5">
+          <p className="px-1 text-[10px] font-bold uppercase tracking-wider text-[#716b82]">
             Marca activa
           </p>
           <button
@@ -106,7 +106,7 @@ export function Shell({ children }: { children: ReactNode }) {
             onClick={() => setSelectorAbierto((prev) => !prev)}
             aria-expanded={selectorAbierto}
             aria-label="Cambiar marca activa"
-            className="mt-1.5 flex w-full items-center justify-between gap-2 rounded-xl border border-zinc-800 bg-[#15151b] px-2.5 py-2 text-left transition hover:border-zinc-700 hover:bg-zinc-900"
+            className="mt-1.5 flex w-full items-center justify-between gap-2 rounded-xl border border-[#262135] bg-[#16141f] px-2.5 py-2 text-left transition hover:border-[#3d3554] hover:bg-[#1f1a2e]"
           >
             <span className="flex min-w-0 items-center gap-2.5">
               <span
@@ -200,7 +200,7 @@ export function Shell({ children }: { children: ReactNode }) {
                   {label}
                 </span>
                 {href === "/conexiones" && conexionesAlerta > 0 ? (
-                  <span className="rounded-full bg-[#ff3b1d] px-1.5 py-0.5 text-[10px] font-extrabold text-white">
+                  <span className="rounded-full bg-[#9d174d] px-1.5 py-0.5 text-[10px] font-extrabold text-white">
                     {conexionesAlerta}
                   </span>
                 ) : null}
@@ -324,7 +324,7 @@ export function Shell({ children }: { children: ReactNode }) {
                       {label}
                     </span>
                     {href === "/conexiones" && conexionesAlerta > 0 ? (
-                      <span className="rounded-full bg-[#ff3b1d] px-1.5 py-0.5 text-[10px] font-extrabold text-white">
+                      <span className="rounded-full bg-[#9d174d] px-1.5 py-0.5 text-[10px] font-extrabold text-white">
                         {conexionesAlerta}
                       </span>
                     ) : null}
@@ -351,26 +351,26 @@ export function Shell({ children }: { children: ReactNode }) {
       {/* Contenido principal */}
       <div className="flex min-h-screen flex-col lg:pl-64">
         {/* Barra superior con filtros globales */}
-        <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-[#e7e5e0] bg-white/90 px-4 py-3 backdrop-blur-md sm:px-6">
+        <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-[#e6e3ec] bg-white/90 px-4 py-3 backdrop-blur-md sm:px-6">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setMenuMovil(true)}
-              className="rounded-xl border border-[#e7e5e0] bg-white p-2 text-zinc-700 shadow-2xs hover:bg-zinc-50 lg:hidden"
+              className="rounded-xl border border-[#e6e3ec] bg-white p-2 text-zinc-700 shadow-2xs hover:bg-zinc-50 lg:hidden"
               aria-label="Abrir menú"
             >
               <Menu className="h-4 w-4" />
             </button>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-base font-black tracking-tight text-[#0a0a0d] sm:text-lg">
+                <h1 className="text-base font-black tracking-tight text-[#0a0a0f] sm:text-lg">
                   {actualMeta.label}
                 </h1>
-                <span className="hidden rounded-full bg-[#f1efea] px-2.5 py-0.5 text-[11px] font-semibold text-zinc-600 sm:inline">
+                <span className="hidden rounded-full bg-[#f2eff7] px-2.5 py-0.5 text-[11px] font-semibold text-[#524c63] sm:inline">
                   {actualMeta.descripcion}
                 </span>
               </div>
-              <p className="text-xs text-zinc-500">
+              <p className="text-xs text-[#716b82]">
                 {marca.nombre} · últimos {periodo} días
                 {moneda === "USD" ? ` · TC prom. $${numero(cambioPromedio)}` : ""}
               </p>
@@ -380,7 +380,7 @@ export function Shell({ children }: { children: ReactNode }) {
           <div className="flex items-center gap-2">
             {/* Selector de período */}
             <div
-              className="inline-flex rounded-xl border border-[#e7e5e0] bg-[#f1efea] p-0.5"
+              className="inline-flex rounded-xl border border-[#e6e3ec] bg-[#f2eff7] p-0.5"
               role="group"
               aria-label="Período de análisis"
             >
@@ -391,8 +391,8 @@ export function Shell({ children }: { children: ReactNode }) {
                   onClick={() => setPeriodo(p.valor)}
                   className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
                     periodo === p.valor
-                      ? "bg-white text-[#0a0a0d] shadow-xs"
-                      : "text-zinc-500 hover:text-zinc-900"
+                      ? "bg-white text-[#0a0a0f] shadow-xs"
+                      : "text-[#716b82] hover:text-[#0a0a0f]"
                   }`}
                 >
                   {p.etiqueta}
@@ -402,7 +402,7 @@ export function Shell({ children }: { children: ReactNode }) {
 
             {/* Selector de moneda */}
             <div
-              className="inline-flex rounded-xl border border-[#e7e5e0] bg-[#f1efea] p-0.5"
+              className="inline-flex rounded-xl border border-[#e6e3ec] bg-[#f2eff7] p-0.5"
               role="group"
               aria-label="Moneda de visualización"
               title="Convertir al tipo de cambio diario ayuda a comparar períodos sin distorsión inflacionaria"
@@ -414,8 +414,8 @@ export function Shell({ children }: { children: ReactNode }) {
                   onClick={() => setMoneda(m)}
                   className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
                     moneda === m
-                      ? "bg-[#ff3b1d] text-white shadow-xs"
-                      : "text-zinc-500 hover:text-zinc-900"
+                      ? "bg-[#7c3aed] text-white shadow-xs"
+                      : "text-[#716b82] hover:text-[#0a0a0f]"
                   }`}
                 >
                   {m}

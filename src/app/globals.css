@@ -1,19 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --brand-vermilion: #ff3b1d;
-  --brand-vermilion-deep: #dc260a;
-  --brand-magenta: #ff1a6c;
-  --brand-flame: #ff6a00;
+  --brand-violet: #7c3aed;
+  --brand-violet-deep: #6d28d9;
+  --brand-violet-bright: #9333ea;
+  --brand-bordeaux: #881337;
+  --brand-wine: #9d174d;
   --brand-volt: #c6ff00;
-  --surface-carbon: #0a0a0d;
-  --surface-graphite: #15151b;
-  --background: #f8f7f4;
+  --surface-carbon: #0a0a0f;
+  --surface-graphite: #16141f;
+  --background: #f8f7fa;
   --surface: #ffffff;
-  --foreground: #0a0a0d;
-  --muted: #71717a;
-  --border: #e7e5e0;
-  --accent: #ff3b1d;
+  --foreground: #0a0a0f;
+  --muted: #716b82;
+  --border: #e6e3ec;
+  --accent: #7c3aed;
 }
 
 @theme inline {
@@ -40,20 +41,20 @@ body {
 
 .card-elevated {
   background: #ffffff;
-  border: 1px solid #e7e5e0;
+  border: 1px solid #e6e3ec;
   box-shadow:
-    0 1px 2px rgb(10 10 13 / 0.04),
-    0 6px 16px -6px rgb(10 10 13 / 0.04);
+    0 1px 2px rgb(10 10 15 / 0.04),
+    0 6px 16px -6px rgb(10 10 15 / 0.04);
 }
 
 .card-elevated:hover {
-  border-color: #d6d3cb;
+  border-color: #d4cfe0;
 }
 
 .bg-hero-carbon {
-  background-color: #0a0a0d;
+  background-color: #0a0a0f;
   background-image:
-    radial-gradient(at 88% 15%, rgb(255 59 29 / 0.24) 0px, transparent 48%),
-    radial-gradient(at 12% 82%, rgb(255 26 108 / 0.16) 0px, transparent 45%),
+    radial-gradient(at 86% 14%, rgb(124 58 237 / 0.28) 0px, transparent 50%),
+    radial-gradient(at 14% 82%, rgb(136 19 55 / 0.28) 0px, transparent 48%),
     radial-gradient(at 52% 0%, rgb(198 255 0 / 0.08) 0px, transparent 40%);
 }

@@ -116,7 +116,7 @@ export default function PaginaPublicidad() {
           delta={variacion(resumenActual.mer, resumenAnterior.mer)}
           subtitulo="Incluye ventas en Mercado Libre"
           icono={TrendingUp}
-          tono="vermilion"
+          tono="violet"
         />
         <KpiCard
           titulo="ROAS reportado"

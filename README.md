@@ -6,7 +6,7 @@ Plataforma web SaaS adaptable a celular para centralizar analítica de ventas, i
 
 Toda la identidad de marca, pantallas editables en OpenPencil, arquitectura y pasos operativos están versionados en este repositorio:
 
-- **[Investigación de mercado y diferenciación visual](docs/INVESTIGACION_MERCADO_MARCA.md)** — comparativa de competidores LATAM/globales y estrategia Fuego & Volt.
+- **[Investigación de mercado y diferenciación visual](docs/INVESTIGACION_MERCADO_MARCA.md)** — comparativa de competidores LATAM/globales y estrategia Violeta & Bordó.
 - **[Identidad de marca y archivos OpenPencil](docs/IDENTIDAD_DE_MARCA.md)** — logo escultórico **"Nexo U"**, gama cromática (`design/unifique-tokens.css`), Brand Book (`design/unifique-marca.fig`) y pantallas (`design/unifique-pantallas.fig`).
 - **[Diseño y arquitectura completa](docs/DISENO_ARQUITECTURA.md)** — visión, modelo multi-cliente, conectores, modelo de datos unificado, métricas (MER vs. ROAS), seguridad y plan por fases.
 - **[Checklist operativa de Fase 0](docs/FASE_0_CHECKLIST_APROBACIONES.md)** — guía paso a paso para aprobar las apps en Mercado Libre, Meta Ads, Google Analytics 4, Google Ads, Tiendanube, Shopify y TikTok.
