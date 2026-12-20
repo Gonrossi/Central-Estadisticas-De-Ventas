@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 48" fill="none">
   <defs>
     <linearGradient id="uq-violet" x1="10" y1="8" x2="34" y2="40" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#A78BFA"/>
-      <stop offset="50%" stop-color="#7C3AED"/>
-      <stop offset="100%" stop-color="#5B21B6"/>
+      <stop offset="0%" stop-color="#6D28D9"/>
+      <stop offset="50%" stop-color="#5B21B6"/>
+      <stop offset="100%" stop-color="#3B0764"/>
     </linearGradient>
     <linearGradient id="uq-mint" x1="28" y1="10" x2="38" y2="22" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#00E5A0"/>
@@ -15,5 +15,5 @@
   <path d="M28.8 11H37V15L28.8 20V11Z" fill="url(#uq-mint)"/>
   <path d="M24 9.5L27.4 14.2L24 18.9L20.6 14.2L24 9.5Z" fill="#FFB800"/>
   <text x="60" y="32" fill="#0B0914" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="25" font-weight="800" letter-spacing="-0.9">Unifique</text>
-  <circle cx="171" cy="29" r="3.4" fill="#7C3AED"/>
+  <circle cx="171" cy="29" r="3.4" fill="#5B21B6"/>
 </svg>

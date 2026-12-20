@@ -51,7 +51,7 @@ function inicialesMarca(nombre: string): string {
 function colorAvatar(id: string): string {
   return id === "casa-botanica"
     ? "from-[#00e5a0] to-[#06b6d4] text-[#0b0914]"
-    : "from-[#7c3aed] to-[#06b6d4] text-white";
+    : "from-[#5b21b6] to-[#0891b2] text-white";
 }
 
 function metaRuta(pathname: string) {
@@ -414,7 +414,7 @@ export function Shell({ children }: { children: ReactNode }) {
                   onClick={() => setMoneda(m)}
                   className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
                     moneda === m
-                      ? "bg-[#7c3aed] text-white shadow-xs"
+                      ? "bg-[#5b21b6] text-white shadow-xs"
                       : "text-[#716b82] hover:text-[#0a0a0f]"
                   }`}
                 >

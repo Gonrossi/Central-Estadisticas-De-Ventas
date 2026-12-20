@@ -1,4 +1,4 @@
-# Identidad de Marca — Unifique. (Violeta + Menta Eléctrica · OpenPencil)
+# Identidad de Marca — Unifique. (Violeta Imperial + Menta Eléctrica · OpenPencil)
 
 > **Tagline:** *Todo tu comercio LATAM, en un solo pulso.*  
 > **Investigación y comparativa de gamas:** ver [INVESTIGACION_MERCADO_MARCA.md](./INVESTIGACION_MERCADO_MARCA.md)
@@ -20,13 +20,13 @@
 ### 02 · Pantallas Web y Móvil
 ![Pantallas Unifique Violeta y Menta](../design/previews/02-pantallas-unifique.png)
 
-## Gama cromática oficial (Paleta A: Violeta + Menta Eléctrica + Ámbar)
+## Gama cromática oficial (Paleta A: Violeta Imperial + Menta Eléctrica + Ámbar)
 
 | Token | Color | Hex | Uso |
 |---|---|---|---|
-| `--brand-violet` | Violeta Eléctrico | `#7C3AED` | Primario único de marca, CTAs y curva principal de ventas |
-| `--brand-violet-deep` | Violeta Profundo | `#5B21B6` | Hover y estados de énfasis |
-| `--brand-lavender` | Lavanda Luminosa | `#A78BFA` | Degradados y acentos sobre oscuro |
+| `--brand-violet` | Violeta Imperial | `#5B21B6` | Primario ejecutivo de marca, CTAs y curva principal de ventas |
+| `--brand-violet-deep` | Violeta Profundo | `#4C1D95` | Hover y estados de énfasis |
+| `--brand-violet-mid` | Violeta Real | `#6D28D9` | Bisel del isotipo y bordes sobre oscuro |
 | `--brand-mint` | Menta Eléctrica | `#00E5A0` | Dato vivo, crecimiento, MER diario y badges sobre oscuro |
 | `--brand-teal` | Turquesa Pulso | `#06B6D4` | Inversión publicitaria, serie secundaria y tráfico |
 | `--brand-amber` | Ámbar Dorado | `#FFB800` | Chispa de marca, Mercado Libre y alertas |

@@ -16,7 +16,7 @@ export type TonoKpi =
   | "slate";
 
 const ESTILOS_ICONO: Record<TonoKpi, string> = {
-  violet: "bg-[#f3eeff] text-[#7c3aed] ring-1 ring-[#ddd6fe]",
+  violet: "bg-[#f4f1fc] text-[#5b21b6] ring-1 ring-[#ddd4f7]",
   teal: "bg-cyan-50 text-[#0891b2] ring-1 ring-cyan-200/70",
   mint: "bg-[#00e5a0] text-[#0b0914] ring-1 ring-[#00c48c]",
   amber: "bg-amber-50 text-amber-600 ring-1 ring-amber-200/70",
@@ -28,7 +28,7 @@ const ESTILOS_ICONO: Record<TonoKpi, string> = {
 };
 
 const COLOR_SPARKLINE: Record<TonoKpi, string> = {
-  violet: "#7c3aed",
+  violet: "#5b21b6",
   teal: "#06b6d4",
   mint: "#00e5a0",
   amber: "#ffb800",
@@ -147,7 +147,7 @@ export function KpiCard({
             <span
               className={`flex h-7 w-7 items-center justify-center rounded-lg ${
                 destacada
-                  ? "bg-[#7c3aed]/25 text-[#a78bfa] ring-1 ring-[#7c3aed]/45"
+                  ? "bg-[#5b21b6]/35 text-[#c4b5fd] ring-1 ring-[#6d28d9]/55"
                   : ESTILOS_ICONO[tono]
               }`}
             >
@@ -185,7 +185,7 @@ export function KpiCard({
           destacada
             ? "text-white"
             : tono === "violet"
-              ? "text-[#7c3aed]"
+              ? "text-[#5b21b6]"
               : "text-[#0b0914]"
         }`}
       >

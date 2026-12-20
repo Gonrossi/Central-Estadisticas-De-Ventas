@@ -86,9 +86,9 @@ export default function PaginaResumen() {
   return (
     <div className="space-y-5">
       {/* Tira compacta de estado */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#ddd6fe] bg-gradient-to-r from-[#f3eeff] via-[#faf7ff] to-white px-4 py-2.5 text-xs text-[#3f3b4d]">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#ddd4f7] bg-gradient-to-r from-[#f4f1fc] via-[#faf8ff] to-white px-4 py-2.5 text-xs text-[#3f3b4d]">
         <div className="flex items-center gap-2">
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#7c3aed] text-white">
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#5b21b6] text-white">
             <Sparkles className="h-3.5 w-3.5" />
           </span>
           <span>
@@ -244,7 +244,7 @@ export default function PaginaResumen() {
               </div>
               <Link
                 href="/publicidad"
-                className="text-xs font-bold text-[#7c3aed] hover:underline"
+                className="text-xs font-bold text-[#5b21b6] hover:underline"
               >
                 Ver campañas →
               </Link>
@@ -342,7 +342,7 @@ export default function PaginaResumen() {
               </div>
               <Link
                 href="/productos"
-                className="text-xs font-bold text-[#7c3aed] hover:underline"
+                className="text-xs font-bold text-[#5b21b6] hover:underline"
               >
                 Ver catálogo →
               </Link>
@@ -427,7 +427,7 @@ export default function PaginaResumen() {
             </span>
             <Link
               href="/trafico"
-              className="font-bold text-[#7c3aed] hover:underline tabular-nums"
+              className="font-bold text-[#5b21b6] hover:underline tabular-nums"
             >
               Conv. web: {porcentaje(resumenActual.conversion)} →
             </Link>

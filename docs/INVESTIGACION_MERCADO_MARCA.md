@@ -16,17 +16,17 @@ Al analizar las principales plataformas de analítica e-commerce y marketing que
 
 ## 2. Gamas recomendadas para acompañar al Violeta (sin mezclarlo con rojo ni bordó)
 
-Al elegir **Violeta Eléctrico (`#7C3AED`)** como protagonista único, la teoría cromática propone tres armonías de alto impacto:
+Al elegir **Violeta Imperial (`#5B21B6`)** como protagonista único —un tono más profundo, sobrio y ejecutivo con contraste WCAG AAA sobre blanco— la teoría cromática propone tres armonías de alto impacto:
 
-1. **Paleta A (Aplicada — Complementaria dividida): Violeta Eléctrico `#7C3AED` + Menta Eléctrica `#00E5A0` + Turquesa `#06B6D4` + Ámbar Dorado `#FFB800` sobre Obsidiana `#0B0914`.**
-   - Máxima frescura tecnológica, contraste altísimo y legibilidad impecable para dashboards financieros.
-2. **Paleta B (Alternativa en OpenPencil): Violeta `#7C3AED` + Fucsia `#EC4899` + Lima Volt `#C6FF00`.**
+1. **Paleta A (Aplicada — Complementaria dividida): Violeta Imperial `#5B21B6` (hover `#4C1D95`) + Menta Eléctrica `#00E5A0` + Turquesa `#06B6D4` + Ámbar Dorado `#FFB800` sobre Obsidiana `#0B0914`.**
+   - Combina autoridad fintech/enterprise del violeta profundo con la frescura luminosa del acento menta para dashboards financieros.
+2. **Paleta B (Alternativa en OpenPencil): Violeta Imperial `#5B21B6` + Fucsia `#EC4899` + Lima Volt `#C6FF00`.**
    - Más extrovertida y creativa, pensada para agencias y marcas DTC.
-3. **Paleta C (Alternativa en OpenPencil): Violeta `#6D28D9` + Dorado `#F5B800` + Turquesa `#22D3EE`.**
+3. **Paleta C (Alternativa en OpenPencil): Violeta Profundo `#4C1D95` + Dorado `#F5B800` + Turquesa `#22D3EE`.**
    - Más cálida y editorial, con puente directo hacia el ecosistema de Mercado Libre.
 
 ## 3. Logotipo "Nexo U"
 
-- **Bloque principal Violeta (`#A78BFA` → `#7C3AED` → `#5B21B6`):** núcleo analítico que unifica todos los canales.
+- **Bloque principal Violeta Imperial (`#6D28D9` → `#5B21B6` → `#3B0764`):** núcleo analítico profundo que unifica todos los canales.
 - **Ala derecha Menta Eléctrica (`#00E5A0` → `#06B6D4`):** crecimiento, retorno y datos en vivo.
 - **Chispa superior Ámbar Dorado (`#FFB800`):** punto de rentabilidad LATAM.

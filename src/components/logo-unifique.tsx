@@ -29,9 +29,9 @@ export function LogoUnifique({
       >
         <defs>
           <linearGradient id={violetId} x1="10" y1="8" x2="34" y2="40" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#A78BFA" />
-            <stop offset="50%" stopColor="#7C3AED" />
-            <stop offset="100%" stopColor="#5B21B6" />
+            <stop offset="0%" stopColor="#6D28D9" />
+            <stop offset="50%" stopColor="#5B21B6" />
+            <stop offset="100%" stopColor="#3B0764" />
           </linearGradient>
           <linearGradient id={mintId} x1="28" y1="10" x2="38" y2="22" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stopColor="#00E5A0" />
@@ -45,8 +45,8 @@ export function LogoUnifique({
           height="46"
           rx="13"
           fill={variante === "dark" ? "#161226" : "#0B0914"}
-          stroke="#8B5CF6"
-          strokeOpacity={variante === "dark" ? "0.55" : "0.35"}
+          stroke="#6D28D9"
+          strokeOpacity={variante === "dark" ? "0.6" : "0.4"}
           strokeWidth="1.25"
         />
         <path
@@ -65,7 +65,7 @@ export function LogoUnifique({
             }`}
           >
             Unifique
-            <span className={variante === "dark" ? "text-[#00e5a0]" : "text-[#7c3aed]"}>.</span>
+            <span className={variante === "dark" ? "text-[#00e5a0]" : "text-[#5b21b6]"}>.</span>
           </span>
           {subtitulo ? (
             <span className="block text-[9.5px] font-bold tracking-widest text-[#8e86a8]">

@@ -103,7 +103,7 @@ export default function PaginaLogin() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="nombre@empresa.com"
-                className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 focus:border-[#7c3aed] focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 focus:border-[#5b21b6] focus:outline-none"
               />
             </div>
 
@@ -119,14 +119,14 @@ export default function PaginaLogin() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Mínimo 6 caracteres"
-                className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 focus:border-[#7c3aed] focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 focus:border-[#5b21b6] focus:outline-none"
               />
             </div>
 
             <button
               type="submit"
               disabled={cargando}
-              className="w-full rounded-lg bg-[#7c3aed] py-2.5 text-sm font-semibold text-white transition hover:bg-[#6d28d9] disabled:opacity-60"
+              className="w-full rounded-lg bg-[#5b21b6] py-2.5 text-sm font-semibold text-white transition hover:bg-[#4c1d95] disabled:opacity-60"
             >
               {cargando
                 ? "Procesando..."
@@ -144,7 +144,7 @@ export default function PaginaLogin() {
                 setError(null);
                 setExito(null);
               }}
-              className="font-semibold text-[#7c3aed] hover:underline"
+              className="font-semibold text-[#5b21b6] hover:underline"
             >
               {modo === "ingresar" ? "¿No tenés cuenta? Registrate" : "¿Ya tenés cuenta? Ingresá"}
             </button>

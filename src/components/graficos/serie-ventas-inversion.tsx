@@ -81,7 +81,7 @@ export function SerieVentasInversion({ dias, moneda }: Props) {
               onClick={() => setModo("flujo")}
               className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
                 modo === "flujo"
-                  ? "bg-[#7c3aed] text-white shadow-xs"
+                  ? "bg-[#5b21b6] text-white shadow-xs"
                   : "text-[#716b82] hover:text-[#0a0a0f]"
               }`}
             >
@@ -107,7 +107,7 @@ export function SerieVentasInversion({ dias, moneda }: Props) {
         {modo === "flujo" ? (
           <>
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#7c3aed]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#5b21b6]" />
               Facturación bruta
             </span>
             <span className="flex items-center gap-1.5">
@@ -138,8 +138,8 @@ export function SerieVentasInversion({ dias, moneda }: Props) {
           <ComposedChart data={serie} margin={{ top: 8, right: 10, left: 0, bottom: 0 }}>
             <defs>
               <linearGradient id="gradFacturacion" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#7c3aed" stopOpacity={0.24} />
-                <stop offset="95%" stopColor="#7c3aed" stopOpacity={0.01} />
+                <stop offset="5%" stopColor="#5b21b6" stopOpacity={0.22} />
+                <stop offset="95%" stopColor="#5b21b6" stopOpacity={0.01} />
               </linearGradient>
               <linearGradient id="gradMer" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="5%" stopColor="#00e5a0" stopOpacity={0.28} />
@@ -179,7 +179,7 @@ export function SerieVentasInversion({ dias, moneda }: Props) {
                     <div className="mt-2 space-y-1.5 tabular-nums">
                       <p className="flex items-center justify-between gap-5">
                         <span className="flex items-center gap-1.5 text-zinc-300">
-                          <span className="h-2 w-2 rounded-full bg-[#a855f7]" />
+                          <span className="h-2 w-2 rounded-full bg-[#7c3aed]" />
                           Facturación
                         </span>
                         <span className="font-bold text-white">
@@ -218,7 +218,7 @@ export function SerieVentasInversion({ dias, moneda }: Props) {
                 <Area
                   type="monotone"
                   dataKey="facturacion"
-                  stroke="#7c3aed"
+                  stroke="#5b21b6"
                   strokeWidth={2.5}
                   fill="url(#gradFacturacion)"
                   activeDot={{ r: 5, strokeWidth: 2, stroke: "#ffffff" }}
