@@ -1,39 +1,37 @@
-# Identidad de Marca — Unifique (OpenPencil)
+# Identidad de Marca — Unifique. (Fuego & Volt · OpenPencil v2)
 
-> **Tagline:** *Todo tu comercio LATAM, en un solo pulso.*
+> **Tagline:** *Todo tu comercio LATAM, en un solo pulso.*  
+> **Investigación competitiva completa:** ver [INVESTIGACION_MERCADO_MARCA.md](./INVESTIGACION_MERCADO_MARCA.md)
 
-Los archivos editables nativos para **OpenPencil** viven en la carpeta `design/` de este repositorio:
+## Archivos editables en OpenPencil
 
 | Archivo | Contenido |
 |---|---|
-| [`design/unifique-marca.fig`](../design/unifique-marca.fig) | Brand Book editable en OpenPencil: logotipo (versión oscura, clara e isotipos en escala), anatomía, 16 variables nativas de color, tipografía y 8 componentes reutilizables. |
-| [`design/unifique-pantallas.fig`](../design/unifique-pantallas.fig) | Pantallas de producto editables en OpenPencil: Resumen Desktop (`1440×860`), Resumen Móvil (`390×844`) y Landing Pública (`1440×760`). |
+| [`design/unifique-marca.fig`](../design/unifique-marca.fig) | Brand Book v2 editable en OpenPencil: mapa competitivo visual, logotipo escultórico **"Nexo U"** (oscuro, claro, fuego y escalas), 18 variables nativas de color, tipografía y 8 componentes de alto contraste. |
+| [`design/unifique-pantallas.fig`](../design/unifique-pantallas.fig) | Pantallas v2 editables en OpenPencil: Resumen Desktop (`1440×860`), Resumen Móvil (`390×844`) y Landing Pública oscura (`1440×760`). |
 | [`design/unifique-tokens.css`](../design/unifique-tokens.css) | Tokens CSS exportados directamente desde OpenPencil (`openpencil tokens`). |
 | [`public/brand/`](../public/brand/) | Assets vectoriales SVG oficiales (`unifique-isotipo.svg`, `unifique-logo-dark.svg`, `unifique-logo-light.svg`). |
 
 ## Vistas previas exportadas desde OpenPencil
 
-### 01 · Marca, Logo, Gama de Colores y Componentes
-![Brand Book Unifique](../design/previews/01-marca-unifique.png)
+### 01 · Investigación Competitiva, Logo "Nexo U", Gama Fuego & Volt y Componentes
+![Brand Book Unifique v2](../design/previews/01-marca-unifique.png)
 
 ### 02 · Pantallas Web y Móvil
-![Pantallas Unifique](../design/previews/02-pantallas-unifique.png)
+![Pantallas Unifique v2](../design/previews/02-pantallas-unifique.png)
 
-## Gama de colores oficial
+## Gama cromática oficial (Fuego & Volt)
 
 | Token | Color | Hex | Uso |
 |---|---|---|---|
-| `--brand-indigo` | Índigo Unifique | `#4F46E5` | Acción principal, identidad de marca, serie líder |
-| `--brand-deep` | Índigo Profundo | `#3730A3` | Hover, estados de énfasis |
-| `--brand-cyan` | Cian Eléctrico | `#06B6D4` | Acento MER, convergencia, indicador activo |
-| `--surface-obsidian` | Obsidiana 950 | `#090D1A` | Barra lateral, hero oscuro, tooltips |
-| `--surface-canvas` | Canvas Claro | `#F5F7FB` | Fondo general de la aplicación |
-| `--surface-white` | Superficie Blanca | `#FFFFFF` | Tarjetas KPI, gráficos y tablas |
+| `--brand-vermilion` | Bermellón Eléctrico | `#FF3B1D` | Primario de marca, CTAs fuego, serie líder de ventas |
+| `--brand-magenta` | Fucsia Solar | `#FF1A6C` | Degradados de logotipo, MER diario y acentos de energía |
+| `--brand-flame` | Naranja Flama | `#FF6A00` | Acentos cálidos e inversión publicitaria |
+| `--brand-volt` | Volt Lime | `#C6FF00` | Dato en vivo, crecimiento positivo y badges sobre carbón |
+| `--surface-carbon` | Negro Carbón | `#0A0A0D` | Barra lateral, tarjeta KPI protagonista, hero dark y tooltips |
+| `--surface-graphite` | Grafito 900 | `#15151B` | Superficies oscuras elevadas |
+| `--surface-ivory` | Marfil Editorial | `#F8F7F4` | Fondo general claro con identidad propia |
+| `--border-warm` | Piedra Cálida | `#E7E5E0` | Bordes sutiles de tarjetas y tablas |
 | `--channel-ml` | Ámbar Sol | `#F5B800` | Mercado Libre y alertas de stock |
 | `--channel-meta` | Azul Canal | `#2563EB` | Meta Ads y Tiendanube |
-| `--channel-shopify` | Esmeralda Éxito | `#10B981` | Shopify, Google Ads y crecimiento |
-| `--channel-tiktok` | Coral Alerta | `#F43F5E` | TikTok Ads, comisiones y alertas críticas |
-
-## Cómo abrirlo en OpenPencil
-
-Abrí OpenPencil y seleccioná **File → Open** sobre `design/unifique-marca.fig` o `design/unifique-pantallas.fig`. Si activás el servidor MCP dentro de las preferencias de OpenPencil, Antigravity también podrá editar las capas en vivo directamente en tu ventana abierta.
+| `--channel-shopify` | Esmeralda Neto | `#10B981` | Shopify, Google Ads y rentabilidad |

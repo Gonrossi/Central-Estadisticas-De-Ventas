@@ -317,7 +317,7 @@ export default function PaginaConexiones() {
                     type="button"
                     disabled={probando === info.plataforma}
                     onClick={() => iniciarOAuth(info.plataforma)}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-slate-950 px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:bg-slate-800 disabled:opacity-60"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#ff3b1d] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#dc260a] disabled:opacity-60"
                   >
                     {probando === info.plataforma ? "Verificando..." : "Conectar OAuth"}
                     <ExternalLink className="h-3.5 w-3.5" />

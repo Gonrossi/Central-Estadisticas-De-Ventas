@@ -48,8 +48,9 @@ export default function PaginaTrafico() {
           delta={variacion(resumenActual.sesiones, resumenAnterior.sesiones)}
           subtitulo={`${numero(resumenActual.sesiones)} sesiones`}
           icono={Activity}
-          tono="indigo"
+          tono="volt"
           sparkline={sparkSesiones}
+          destacada
         />
         <KpiCard
           titulo="Usuarios únicos"

@@ -105,9 +105,10 @@ export default function PaginaPublicidad() {
           valor={dinero(resumenActual.inversion, moneda, true)}
           delta={variacion(resumenActual.inversion, resumenAnterior.inversion)}
           icono={Megaphone}
-          tono="amber"
+          tono="volt"
           sparkline={sparkInv}
           neutro
+          destacada
         />
         <KpiCard
           titulo="MER global"
@@ -115,7 +116,7 @@ export default function PaginaPublicidad() {
           delta={variacion(resumenActual.mer, resumenAnterior.mer)}
           subtitulo="Incluye ventas en Mercado Libre"
           icono={TrendingUp}
-          tono="indigo"
+          tono="vermilion"
         />
         <KpiCard
           titulo="ROAS reportado"

@@ -72,17 +72,17 @@ export function SerieVentasInversion({ dias, moneda }: Props) {
 
         <div className="flex flex-wrap items-center gap-3">
           <div
-            className="inline-flex rounded-xl border border-slate-200 bg-slate-100/80 p-0.5"
+            className="inline-flex rounded-xl border border-[#e7e5e0] bg-[#f1efea] p-0.5"
             role="group"
             aria-label="Modo del gráfico"
           >
             <button
               type="button"
               onClick={() => setModo("flujo")}
-              className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold transition ${
+              className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
                 modo === "flujo"
-                  ? "bg-white text-slate-950 shadow-xs"
-                  : "text-slate-500 hover:text-slate-800"
+                  ? "bg-[#ff3b1d] text-white shadow-xs"
+                  : "text-zinc-500 hover:text-zinc-900"
               }`}
             >
               Ventas vs. Ads
@@ -90,10 +90,10 @@ export function SerieVentasInversion({ dias, moneda }: Props) {
             <button
               type="button"
               onClick={() => setModo("mer")}
-              className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold transition ${
+              className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
                 modo === "mer"
-                  ? "bg-white text-slate-950 shadow-xs"
-                  : "text-slate-500 hover:text-slate-800"
+                  ? "bg-[#0a0a0d] text-[#c6ff00] shadow-xs"
+                  : "text-zinc-500 hover:text-zinc-900"
               }`}
             >
               MER diario
@@ -103,22 +103,22 @@ export function SerieVentasInversion({ dias, moneda }: Props) {
       </div>
 
       {/* Leyenda */}
-      <div className="mb-3 flex flex-wrap items-center gap-4 text-[11px] font-medium text-slate-600">
+      <div className="mb-3 flex flex-wrap items-center gap-4 text-[11px] font-semibold text-zinc-600">
         {modo === "flujo" ? (
           <>
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#4f46e5]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#ff3b1d]" />
               Facturación bruta
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#f5b800]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#0a0a0d]" />
               Inversión Ads
             </span>
           </>
         ) : (
           <>
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#06b6d4]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#ff1a6c]" />
               MER diario
             </span>
             <span className="flex items-center gap-1.5">
@@ -138,15 +138,15 @@ export function SerieVentasInversion({ dias, moneda }: Props) {
           <ComposedChart data={serie} margin={{ top: 8, right: 10, left: 0, bottom: 0 }}>
             <defs>
               <linearGradient id="gradFacturacion" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#4f46e5" stopOpacity={0.22} />
-                <stop offset="95%" stopColor="#4f46e5" stopOpacity={0.01} />
+                <stop offset="5%" stopColor="#ff3b1d" stopOpacity={0.22} />
+                <stop offset="95%" stopColor="#ff3b1d" stopOpacity={0.01} />
               </linearGradient>
               <linearGradient id="gradMer" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#06b6d4" stopOpacity={0.24} />
-                <stop offset="95%" stopColor="#06b6d4" stopOpacity={0.01} />
+                <stop offset="5%" stopColor="#ff1a6c" stopOpacity={0.22} />
+                <stop offset="95%" stopColor="#ff1a6c" stopOpacity={0.01} />
               </linearGradient>
             </defs>
-            <CartesianGrid strokeDasharray="3 3" stroke="#eef2f6" vertical={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke="#f1efea" vertical={false} />
             <XAxis
               dataKey="fecha"
               tick={{ fontSize: 11, fill: "#64748b" }}
@@ -174,36 +174,36 @@ export function SerieVentasInversion({ dias, moneda }: Props) {
                   mer: number;
                 };
                 return (
-                  <div className="rounded-xl border border-slate-200 bg-slate-950/95 p-3 text-xs text-slate-100 shadow-lg">
-                    <p className="font-semibold text-white">{label}</p>
+                  <div className="rounded-xl border border-zinc-800 bg-[#0a0a0d] p-3 text-xs text-zinc-100 shadow-lg">
+                    <p className="font-bold text-white">{label}</p>
                     <div className="mt-2 space-y-1.5 tabular-nums">
                       <p className="flex items-center justify-between gap-5">
-                        <span className="flex items-center gap-1.5 text-slate-300">
-                          <span className="h-2 w-2 rounded-full bg-blue-400" />
+                        <span className="flex items-center gap-1.5 text-zinc-300">
+                          <span className="h-2 w-2 rounded-full bg-[#ff3b1d]" />
                           Facturación
                         </span>
-                        <span className="font-semibold text-white">
+                        <span className="font-bold text-white">
                           {dinero(punto.facturacion, moneda)}
                         </span>
                       </p>
                       <p className="flex items-center justify-between gap-5">
-                        <span className="flex items-center gap-1.5 text-slate-300">
-                          <span className="h-2 w-2 rounded-full bg-amber-400" />
+                        <span className="flex items-center gap-1.5 text-zinc-300">
+                          <span className="h-2 w-2 rounded-full bg-[#ff6a00]" />
                           Inversión Ads
                         </span>
-                        <span className="font-medium text-amber-300">
+                        <span className="font-semibold text-amber-300">
                           {dinero(punto.inversion, moneda)}
                         </span>
                       </p>
                       <p className="flex items-center justify-between gap-5">
-                        <span className="text-slate-400">Órdenes pagadas</span>
-                        <span className="font-medium text-slate-200">
+                        <span className="text-zinc-400">Órdenes pagadas</span>
+                        <span className="font-medium text-zinc-200">
                           {numero(punto.ordenes)}
                         </span>
                       </p>
-                      <p className="flex items-center justify-between gap-5 border-t border-slate-800 pt-1.5">
-                        <span className="text-slate-300">MER del día</span>
-                        <span className="font-bold text-indigo-300">
+                      <p className="flex items-center justify-between gap-5 border-t border-zinc-800 pt-1.5">
+                        <span className="text-zinc-300">MER del día</span>
+                        <span className="font-extrabold text-[#c6ff00]">
                           {decimal(punto.mer)}x
                         </span>
                       </p>
@@ -218,15 +218,15 @@ export function SerieVentasInversion({ dias, moneda }: Props) {
                 <Area
                   type="monotone"
                   dataKey="facturacion"
-                  stroke="#4f46e5"
-                  strokeWidth={2.25}
+                  stroke="#ff3b1d"
+                  strokeWidth={2.5}
                   fill="url(#gradFacturacion)"
-                  activeDot={{ r: 4.5, strokeWidth: 2, stroke: "#ffffff" }}
+                  activeDot={{ r: 5, strokeWidth: 2, stroke: "#ffffff" }}
                 />
                 <Line
                   type="monotone"
                   dataKey="inversion"
-                  stroke="#f5b800"
+                  stroke="#0a0a0d"
                   strokeWidth={2}
                   dot={false}
                   activeDot={{ r: 4, strokeWidth: 2, stroke: "#ffffff" }}
@@ -236,17 +236,17 @@ export function SerieVentasInversion({ dias, moneda }: Props) {
               <>
                 <ReferenceLine
                   y={merPromedio}
-                  stroke="#94a3b8"
+                  stroke="#71717a"
                   strokeDasharray="4 4"
                   strokeWidth={1.5}
                 />
                 <Area
                   type="monotone"
                   dataKey="mer"
-                  stroke="#06b6d4"
-                  strokeWidth={2.25}
+                  stroke="#ff1a6c"
+                  strokeWidth={2.5}
                   fill="url(#gradMer)"
-                  activeDot={{ r: 4.5, strokeWidth: 2, stroke: "#ffffff" }}
+                  activeDot={{ r: 5, strokeWidth: 2, stroke: "#ffffff" }}
                 />
               </>
             )}

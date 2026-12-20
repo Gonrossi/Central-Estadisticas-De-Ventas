@@ -86,27 +86,27 @@ export default function PaginaResumen() {
   return (
     <div className="space-y-5">
       {/* Tira compacta de estado */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-blue-200/70 bg-gradient-to-r from-blue-50 via-indigo-50/60 to-white px-4 py-2.5 text-xs text-slate-700">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#ffd6cd] bg-gradient-to-r from-[#fff1ee] via-[#fff7f5] to-white px-4 py-2.5 text-xs text-zinc-700">
         <div className="flex items-center gap-2">
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-blue-600/10 text-blue-600">
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#ff3b1d] text-white">
             <Sparkles className="h-3.5 w-3.5" />
           </span>
           <span>
-            <strong className="text-slate-900">Datos de demostración</strong> de{" "}
-            <strong className="text-slate-900">{marca.nombre}</strong>{" "}
+            <strong className="text-[#0a0a0d]">Datos de demostración</strong> de{" "}
+            <strong className="text-[#0a0a0d]">{marca.nombre}</strong>{" "}
             ({moneda === "USD" ? "convertido al TC diario" : "en ARS nominales"}).
           </span>
         </div>
         <Link
           href="/conexiones"
-          className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-[11px] font-semibold text-blue-700 shadow-xs ring-1 ring-blue-200/80 transition hover:bg-blue-50"
+          className="inline-flex items-center gap-1 rounded-lg bg-[#0a0a0d] px-3 py-1 text-[11px] font-bold text-[#c6ff00] transition hover:bg-zinc-800"
         >
           Conectar cuentas reales
           <ArrowRight className="h-3 w-3" />
         </Link>
       </div>
 
-      {/* KPIs ejecutivos con sparklines */}
+      {/* KPIs ejecutivos con tarjeta protagonista Carbón + Volt */}
       <section className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard
           titulo="Facturación total"
@@ -114,8 +114,9 @@ export default function PaginaResumen() {
           delta={variacion(resumenActual.facturacion, resumenAnterior.facturacion)}
           subtitulo={`Neta: ${dinero(resumenActual.neto, moneda, true)}`}
           icono={DollarSign}
-          tono="blue"
+          tono="volt"
           sparkline={sparklines.fact}
+          destacada
         />
         <KpiCard
           titulo="Inversión publicitaria"
@@ -123,7 +124,7 @@ export default function PaginaResumen() {
           delta={variacion(resumenActual.inversion, resumenAnterior.inversion)}
           subtitulo="Meta + Google Ads + TikTok"
           icono={Megaphone}
-          tono="amber"
+          tono="flame"
           sparkline={sparklines.inv}
           neutro
         />
@@ -133,7 +134,7 @@ export default function PaginaResumen() {
           delta={variacion(resumenActual.mer, resumenAnterior.mer)}
           subtitulo="Facturación / inversión total"
           icono={TrendingUp}
-          tono="indigo"
+          tono="vermilion"
           sparkline={sparklines.mer}
         />
         <KpiCard
@@ -212,7 +213,7 @@ export default function PaginaResumen() {
               </p>
               <p className="truncate text-xs font-semibold text-slate-900">
                 {conexionReconectar
-                  ? `${conexionReconectar.cuenta ?? conexionReconectar.plataforma} requiere reconectar`
+                  ? `Reconectar ${conexionReconectar.cuenta ?? conexionReconectar.plataforma}`
                   : "Todas las fuentes activas al día"}
               </p>
             </div>
@@ -243,7 +244,7 @@ export default function PaginaResumen() {
               </div>
               <Link
                 href="/publicidad"
-                className="text-xs font-semibold text-blue-600 hover:text-blue-700 hover:underline"
+                className="text-xs font-bold text-[#ff3b1d] hover:underline"
               >
                 Ver campañas →
               </Link>
@@ -341,7 +342,7 @@ export default function PaginaResumen() {
               </div>
               <Link
                 href="/productos"
-                className="text-xs font-semibold text-blue-600 hover:text-blue-700 hover:underline"
+                className="text-xs font-bold text-[#ff3b1d] hover:underline"
               >
                 Ver catálogo →
               </Link>
@@ -426,7 +427,7 @@ export default function PaginaResumen() {
             </span>
             <Link
               href="/trafico"
-              className="font-semibold text-indigo-700 hover:underline tabular-nums"
+              className="font-bold text-[#ff3b1d] hover:underline tabular-nums"
             >
               Conv. web: {porcentaje(resumenActual.conversion)} →
             </Link>

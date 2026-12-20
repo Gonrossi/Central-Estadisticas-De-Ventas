@@ -1,22 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 40" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 48" fill="none">
   <defs>
-    <linearGradient id="uq-bg" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#1E294F"/>
-      <stop offset="100%" stop-color="#0F172A"/>
+    <linearGradient id="uq-flame" x1="8" y1="8" x2="34" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF6A00"/>
+      <stop offset="55%" stop-color="#FF3B1D"/>
+      <stop offset="100%" stop-color="#FF1A6C"/>
     </linearGradient>
-    <linearGradient id="uq-u" x1="9" y1="10" x2="31" y2="30" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#818CF8"/>
-      <stop offset="52%" stop-color="#4F46E5"/>
-      <stop offset="100%" stop-color="#06B6D4"/>
-    </linearGradient>
-    <linearGradient id="uq-right" x1="29" y1="10" x2="29" y2="25" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#34D399"/>
-      <stop offset="100%" stop-color="#06B6D4"/>
+    <linearGradient id="uq-wing" x1="28" y1="10" x2="40" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF1A6C"/>
+      <stop offset="100%" stop-color="#FF3B1D"/>
     </linearGradient>
   </defs>
-  <rect x="0.75" y="0.75" width="38.5" height="38.5" rx="10.5" fill="url(#uq-bg)" stroke="#4F46E5" stroke-opacity="0.45" stroke-width="1.5"/>
-  <path d="M11 11.5V21.5C11 26.4706 15.0294 30.5 20 30.5C24.9706 30.5 29 26.4706 29 21.5V16.5" stroke="url(#uq-u)" stroke-width="4" stroke-linecap="round"/>
-  <path d="M29 11.5V17.5" stroke="url(#uq-right)" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="20" cy="14" r="3" fill="#F5B800"/>
-  <text x="52" y="27" fill="#FFFFFF" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.6">Unifique</text>
+  <rect x="1" y="1" width="46" height="46" rx="13" fill="#16161C" stroke="#FF3B1D" stroke-opacity="0.45" stroke-width="1.2"/>
+  <path d="M11 11H19.5V25.5C19.5 28.4 21.5 30.2 24.2 30.2C26.9 30.2 28.8 28.4 28.8 25.5V21.5L37 16.5V25.8C37 33.4 31.4 38.5 24 38.5C16.6 38.5 11 33.4 11 25.8V11Z" fill="url(#uq-flame)"/>
+  <path d="M28.8 11H37V15L28.8 20V11Z" fill="url(#uq-wing)"/>
+  <path d="M24 9.5L27.4 14.2L24 18.9L20.6 14.2L24 9.5Z" fill="#C6FF00"/>
+  <text x="60" y="32" fill="#FFFFFF" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="25" font-weight="800" letter-spacing="-0.9">Unifique</text>
+  <circle cx="171" cy="29" r="3.4" fill="#C6FF00"/>
 </svg>

@@ -50,8 +50,8 @@ function inicialesMarca(nombre: string): string {
 
 function colorAvatar(id: string): string {
   return id === "casa-botanica"
-    ? "from-emerald-500 to-cyan-600"
-    : "from-[#4f46e5] to-[#06b6d4]";
+    ? "from-emerald-500 to-[#c6ff00] text-[#0a0a0d]"
+    : "from-[#ff3b1d] to-[#ff1a6c] text-white";
 }
 
 function metaRuta(pathname: string) {
@@ -83,22 +83,22 @@ export function Shell({ children }: { children: ReactNode }) {
   const actualMeta = metaRuta(pathname);
 
   return (
-    <div className="min-h-screen bg-[#f5f7fb] text-slate-900">
-      {/* Barra lateral fija en escritorio (Obsidiana Unifique #090D1A) */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-slate-800/80 bg-[#090d1a] text-slate-200 lg:flex">
+    <div className="min-h-screen bg-[#f8f7f4] text-[#0a0a0d]">
+      {/* Barra lateral fija en escritorio (Negro Carbón #0A0A0D) */}
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-zinc-800/90 bg-[#0a0a0d] text-zinc-200 lg:flex">
         {/* Identidad */}
-        <div className="flex h-16 items-center justify-between border-b border-slate-800/80 px-5">
+        <div className="flex h-16 items-center justify-between border-b border-zinc-800/90 px-5">
           <Link href="/" aria-label="Unifique Resumen">
-            <LogoUnifique tamano={34} variante="dark" subtitulo="ANALÍTICA LATAM" />
+            <LogoUnifique tamano={36} variante="dark" subtitulo="LATAM COMMERCE" />
           </Link>
-          <span className="rounded-full bg-indigo-500/15 px-2 py-0.5 text-[10px] font-semibold text-indigo-300 ring-1 ring-indigo-500/30">
-            Agencia
+          <span className="rounded-full bg-[#c6ff00] px-2 py-0.5 text-[10px] font-extrabold text-[#0a0a0d]">
+            PRO
           </span>
         </div>
 
         {/* Selector interactivo de marca */}
-        <div className="relative border-b border-slate-800/80 p-3.5">
-          <p className="px-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+        <div className="relative border-b border-zinc-800/90 p-3.5">
+          <p className="px-1 text-[10px] font-bold uppercase tracking-wider text-zinc-500">
             Marca activa
           </p>
           <button
@@ -106,24 +106,24 @@ export function Shell({ children }: { children: ReactNode }) {
             onClick={() => setSelectorAbierto((prev) => !prev)}
             aria-expanded={selectorAbierto}
             aria-label="Cambiar marca activa"
-            className="mt-1.5 flex w-full items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-900/90 px-2.5 py-2 text-left transition hover:border-slate-700 hover:bg-slate-800/80"
+            className="mt-1.5 flex w-full items-center justify-between gap-2 rounded-xl border border-zinc-800 bg-[#15151b] px-2.5 py-2 text-left transition hover:border-zinc-700 hover:bg-zinc-900"
           >
             <span className="flex min-w-0 items-center gap-2.5">
               <span
-                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br text-xs font-bold text-white ${colorAvatar(marca.id)}`}
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br text-xs font-black ${colorAvatar(marca.id)}`}
               >
                 {inicialesMarca(marca.nombre)}
               </span>
               <span className="min-w-0">
-                <span className="block truncate text-xs font-semibold text-white">
+                <span className="block truncate text-xs font-bold text-white">
                   {marca.nombre}
                 </span>
-                <span className="block truncate text-[11px] text-slate-400">
+                <span className="block truncate text-[11px] text-zinc-400">
                   {marca.rubro} · {marca.sitioML}
                 </span>
               </span>
             </span>
-            <ChevronsUpDown className="h-4 w-4 shrink-0 text-slate-500" />
+            <ChevronsUpDown className="h-4 w-4 shrink-0 text-zinc-500" />
           </button>
 
           {selectorAbierto ? (
@@ -132,7 +132,7 @@ export function Shell({ children }: { children: ReactNode }) {
                 className="fixed inset-0 z-10"
                 onClick={() => setSelectorAbierto(false)}
               />
-              <div className="absolute right-3.5 left-3.5 z-20 mt-1.5 rounded-xl border border-slate-700/80 bg-slate-900 p-1.5 shadow-xl shadow-black/40">
+              <div className="absolute right-3.5 left-3.5 z-20 mt-1.5 rounded-xl border border-zinc-700/80 bg-[#15151b] p-1.5 shadow-xl shadow-black/60">
                 {marcas.map((m) => {
                   const activa = m.id === marcaId;
                   return (
@@ -146,23 +146,23 @@ export function Shell({ children }: { children: ReactNode }) {
                       className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-xs transition ${
                         activa
                           ? "bg-white/10 text-white"
-                          : "text-slate-300 hover:bg-white/5 hover:text-white"
+                          : "text-zinc-300 hover:bg-white/5 hover:text-white"
                       }`}
                     >
                       <span className="flex min-w-0 items-center gap-2.5">
                         <span
-                          className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-gradient-to-br text-[10px] font-bold text-white ${colorAvatar(m.id)}`}
+                          className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-gradient-to-br text-[10px] font-black ${colorAvatar(m.id)}`}
                         >
                           {inicialesMarca(m.nombre)}
                         </span>
                         <span className="min-w-0">
-                          <span className="block truncate font-medium">{m.nombre}</span>
-                          <span className="block truncate text-[10px] text-slate-400">
+                          <span className="block truncate font-semibold">{m.nombre}</span>
+                          <span className="block truncate text-[10px] text-zinc-400">
                             {m.rubro} · {m.sitioML}
                           </span>
                         </span>
                       </span>
-                      {activa ? <Check className="h-3.5 w-3.5 shrink-0 text-blue-400" /> : null}
+                      {activa ? <Check className="h-3.5 w-3.5 shrink-0 text-[#c6ff00]" /> : null}
                     </button>
                   );
                 })}
@@ -173,7 +173,7 @@ export function Shell({ children }: { children: ReactNode }) {
 
         {/* Navegación principal */}
         <nav className="flex-1 space-y-1 p-3" aria-label="Navegación principal">
-          <p className="px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+          <p className="px-2.5 pb-1 text-[10px] font-bold uppercase tracking-wider text-zinc-500">
             Módulos
           </p>
           {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
@@ -182,31 +182,25 @@ export function Shell({ children }: { children: ReactNode }) {
               <Link
                 key={href}
                 href={href}
-                className={`group relative flex items-center justify-between rounded-xl px-3 py-2.5 text-[13px] font-medium transition-all ${
+                className={`group relative flex items-center justify-between rounded-xl px-3 py-2.5 text-[13px] font-semibold transition-all ${
                   activo
-                    ? "bg-white/10 text-white shadow-xs ring-1 ring-white/10"
-                    : "text-slate-400 hover:bg-white/5 hover:text-slate-100"
+                    ? "bg-[#191922] text-white ring-1 ring-white/10"
+                    : "text-zinc-400 hover:bg-white/5 hover:text-zinc-100"
                 }`}
               >
                 {activo ? (
-                  <span className="absolute top-2 bottom-2 left-0 w-1 rounded-r-full bg-[#06b6d4]" />
+                  <span className="absolute top-2 bottom-2 left-0 w-1 rounded-r-full bg-[#c6ff00]" />
                 ) : null}
                 <span className="flex items-center gap-2.5">
                   <Icon
                     className={`h-4 w-4 transition-colors ${
-                      activo ? "text-[#22d3ee]" : "text-slate-500 group-hover:text-slate-300"
+                      activo ? "text-[#c6ff00]" : "text-zinc-500 group-hover:text-zinc-300"
                     }`}
                   />
                   {label}
                 </span>
                 {href === "/conexiones" && conexionesAlerta > 0 ? (
-                  <span
-                    className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${
-                      activo
-                        ? "bg-amber-400 text-slate-950"
-                        : "bg-amber-500/20 text-amber-300 ring-1 ring-amber-500/30"
-                    }`}
-                  >
+                  <span className="rounded-full bg-[#ff3b1d] px-1.5 py-0.5 text-[10px] font-extrabold text-white">
                     {conexionesAlerta}
                   </span>
                 ) : null}
@@ -216,38 +210,38 @@ export function Shell({ children }: { children: ReactNode }) {
         </nav>
 
         {/* Estado de sincronización y accesos públicos */}
-        <div className="space-y-3 border-t border-slate-800/80 p-3.5">
-          <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-3">
+        <div className="space-y-3 border-t border-zinc-800/90 p-3.5">
+          <div className="rounded-xl border border-zinc-800 bg-[#15151b] p-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#c6ff00] opacity-60" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#c6ff00]" />
                 </span>
-                <p className="text-xs font-medium text-slate-100">
-                  {conexionesActivas} fuentes activas
+                <p className="text-xs font-bold text-[#c6ff00]">
+                  {conexionesActivas} fuentes en vivo
                 </p>
               </div>
-              <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-400">
+              <span className="rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] font-semibold text-zinc-400">
                 Demo
               </span>
             </div>
-            <p className="mt-1.5 text-[11px] text-slate-400">
-              Histórico de 180 días · TC prom. ${numero(cambioPromedio)}
+            <p className="mt-1.5 text-[11px] text-zinc-400">
+              180 días · TC prom. ${numero(cambioPromedio)}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-1 text-[11px] text-slate-500">
-            <Link href="/landing" className="transition hover:text-slate-200">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-1 text-[11px] text-zinc-500">
+            <Link href="/landing" className="transition hover:text-white">
               Landing
             </Link>
-            <Link href="/login" className="transition hover:text-slate-200">
+            <Link href="/login" className="transition hover:text-white">
               Ingresar
             </Link>
-            <Link href="/privacidad" className="transition hover:text-slate-200">
+            <Link href="/privacidad" className="transition hover:text-white">
               Privacidad
             </Link>
-            <Link href="/terminos" className="transition hover:text-slate-200">
+            <Link href="/terminos" className="transition hover:text-white">
               Términos
             </Link>
           </div>
@@ -258,24 +252,24 @@ export function Shell({ children }: { children: ReactNode }) {
       {menuMovil ? (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div
-            className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"
+            className="fixed inset-0 bg-black/70 backdrop-blur-xs"
             onClick={() => setMenuMovil(false)}
           />
-          <div className="fixed inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col bg-[#090d1a] text-slate-200 shadow-2xl">
-            <div className="flex h-16 items-center justify-between border-b border-slate-800 px-4">
+          <div className="fixed inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col bg-[#0a0a0d] text-zinc-200 shadow-2xl">
+            <div className="flex h-16 items-center justify-between border-b border-zinc-800 px-4">
               <LogoUnifique tamano={32} variante="dark" />
               <button
                 type="button"
                 onClick={() => setMenuMovil(false)}
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-white/10 hover:text-white"
+                className="rounded-lg p-1.5 text-zinc-400 hover:bg-white/10 hover:text-white"
                 aria-label="Cerrar menú"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="border-b border-slate-800 p-4">
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+            <div className="border-b border-zinc-800 p-4">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
                 Marca activa
               </p>
               <div className="mt-2 space-y-1.5">
@@ -292,21 +286,21 @@ export function Shell({ children }: { children: ReactNode }) {
                       className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs ${
                         activa
                           ? "bg-white/10 text-white ring-1 ring-white/15"
-                          : "text-slate-400 hover:bg-white/5"
+                          : "text-zinc-400 hover:bg-white/5"
                       }`}
                     >
                       <span className="flex items-center gap-2.5">
                         <span
-                          className={`flex h-6 w-6 items-center justify-center rounded-md bg-gradient-to-br text-[10px] font-bold text-white ${colorAvatar(m.id)}`}
+                          className={`flex h-6 w-6 items-center justify-center rounded-md bg-gradient-to-br text-[10px] font-black ${colorAvatar(m.id)}`}
                         >
                           {inicialesMarca(m.nombre)}
                         </span>
                         <span>
-                          <span className="block font-semibold">{m.nombre}</span>
-                          <span className="block text-[10px] text-slate-400">{m.rubro}</span>
+                          <span className="block font-bold">{m.nombre}</span>
+                          <span className="block text-[10px] text-zinc-400">{m.rubro}</span>
                         </span>
                       </span>
-                      {activa ? <Check className="h-3.5 w-3.5 text-blue-400" /> : null}
+                      {activa ? <Check className="h-3.5 w-3.5 text-[#c6ff00]" /> : null}
                     </button>
                   );
                 })}
@@ -321,16 +315,16 @@ export function Shell({ children }: { children: ReactNode }) {
                     key={href}
                     href={href}
                     onClick={() => setMenuMovil(false)}
-                    className={`flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium ${
-                      activo ? "bg-white/10 text-white" : "text-slate-400 hover:bg-white/5"
+                    className={`flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold ${
+                      activo ? "bg-[#191922] text-white" : "text-zinc-400 hover:bg-white/5"
                     }`}
                   >
                     <span className="flex items-center gap-2.5">
-                      <Icon className={`h-4 w-4 ${activo ? "text-blue-400" : ""}`} />
+                      <Icon className={`h-4 w-4 ${activo ? "text-[#c6ff00]" : ""}`} />
                       {label}
                     </span>
                     {href === "/conexiones" && conexionesAlerta > 0 ? (
-                      <span className="rounded-full bg-amber-400 px-1.5 py-0.5 text-[10px] font-semibold text-slate-950">
+                      <span className="rounded-full bg-[#ff3b1d] px-1.5 py-0.5 text-[10px] font-extrabold text-white">
                         {conexionesAlerta}
                       </span>
                     ) : null}
@@ -339,7 +333,7 @@ export function Shell({ children }: { children: ReactNode }) {
               })}
             </nav>
 
-            <div className="flex flex-wrap gap-4 border-t border-slate-800 px-4 py-3 text-xs text-slate-400">
+            <div className="flex flex-wrap gap-4 border-t border-zinc-800 px-4 py-3 text-xs text-zinc-400">
               <Link href="/landing" onClick={() => setMenuMovil(false)}>
                 Landing
               </Link>
@@ -357,26 +351,26 @@ export function Shell({ children }: { children: ReactNode }) {
       {/* Contenido principal */}
       <div className="flex min-h-screen flex-col lg:pl-64">
         {/* Barra superior con filtros globales */}
-        <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 bg-white/85 px-4 py-3 backdrop-blur-md sm:px-6">
+        <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-[#e7e5e0] bg-white/90 px-4 py-3 backdrop-blur-md sm:px-6">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setMenuMovil(true)}
-              className="rounded-xl border border-slate-200 bg-white p-2 text-slate-600 shadow-xs hover:bg-slate-50 lg:hidden"
+              className="rounded-xl border border-[#e7e5e0] bg-white p-2 text-zinc-700 shadow-2xs hover:bg-zinc-50 lg:hidden"
               aria-label="Abrir menú"
             >
               <Menu className="h-4 w-4" />
             </button>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-base font-bold tracking-tight text-slate-950 sm:text-lg">
+                <h1 className="text-base font-black tracking-tight text-[#0a0a0d] sm:text-lg">
                   {actualMeta.label}
                 </h1>
-                <span className="hidden rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 sm:inline">
+                <span className="hidden rounded-full bg-[#f1efea] px-2.5 py-0.5 text-[11px] font-semibold text-zinc-600 sm:inline">
                   {actualMeta.descripcion}
                 </span>
               </div>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-zinc-500">
                 {marca.nombre} · últimos {periodo} días
                 {moneda === "USD" ? ` · TC prom. $${numero(cambioPromedio)}` : ""}
               </p>
@@ -386,7 +380,7 @@ export function Shell({ children }: { children: ReactNode }) {
           <div className="flex items-center gap-2">
             {/* Selector de período */}
             <div
-              className="inline-flex rounded-xl border border-slate-200/90 bg-slate-100/80 p-0.5"
+              className="inline-flex rounded-xl border border-[#e7e5e0] bg-[#f1efea] p-0.5"
               role="group"
               aria-label="Período de análisis"
             >
@@ -395,10 +389,10 @@ export function Shell({ children }: { children: ReactNode }) {
                   key={p.valor}
                   type="button"
                   onClick={() => setPeriodo(p.valor)}
-                  className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                  className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
                     periodo === p.valor
-                      ? "bg-white text-slate-950 shadow-xs"
-                      : "text-slate-500 hover:text-slate-800"
+                      ? "bg-white text-[#0a0a0d] shadow-xs"
+                      : "text-zinc-500 hover:text-zinc-900"
                   }`}
                 >
                   {p.etiqueta}
@@ -408,7 +402,7 @@ export function Shell({ children }: { children: ReactNode }) {
 
             {/* Selector de moneda */}
             <div
-              className="inline-flex rounded-xl border border-slate-200/90 bg-slate-100/80 p-0.5"
+              className="inline-flex rounded-xl border border-[#e7e5e0] bg-[#f1efea] p-0.5"
               role="group"
               aria-label="Moneda de visualización"
               title="Convertir al tipo de cambio diario ayuda a comparar períodos sin distorsión inflacionaria"
@@ -418,10 +412,10 @@ export function Shell({ children }: { children: ReactNode }) {
                   key={m}
                   type="button"
                   onClick={() => setMoneda(m)}
-                  className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                  className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
                     moneda === m
-                      ? "bg-[#4f46e5] text-white shadow-xs"
-                      : "text-slate-500 hover:text-slate-800"
+                      ? "bg-[#ff3b1d] text-white shadow-xs"
+                      : "text-zinc-500 hover:text-zinc-900"
                   }`}
                 >
                   {m}
@@ -436,10 +430,10 @@ export function Shell({ children }: { children: ReactNode }) {
         </main>
       </div>
 
-      {/* Barra inferior fija en móvil */}
+      {/* Barra inferior fija oscura en móvil */}
       <nav
         aria-label="Navegación móvil"
-        className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-slate-200 bg-white/95 backdrop-blur-md lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-zinc-800 bg-[#0a0a0d]/95 backdrop-blur-md lg:hidden"
       >
         {NAV_ITEMS.slice(0, 5).map(({ href, label, icon: Icon }) => {
           const activo = pathname === href;
@@ -447,12 +441,12 @@ export function Shell({ children }: { children: ReactNode }) {
             <Link
               key={href}
               href={href}
-              className={`relative flex flex-col items-center gap-0.5 py-2 text-[10px] font-semibold transition ${
-                activo ? "text-[#4f46e5]" : "text-slate-500"
+              className={`relative flex flex-col items-center gap-0.5 py-2.5 text-[10px] font-bold transition ${
+                activo ? "text-[#c6ff00]" : "text-zinc-400"
               }`}
             >
               {activo ? (
-                <span className="absolute top-0 h-0.5 w-8 rounded-full bg-[#4f46e5]" />
+                <span className="absolute top-0 h-0.5 w-8 rounded-full bg-[#c6ff00]" />
               ) : null}
               <Icon className="h-4 w-4" />
               <span>{label}</span>

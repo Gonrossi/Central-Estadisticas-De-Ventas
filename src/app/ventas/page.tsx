@@ -123,8 +123,9 @@ export default function PaginaVentas() {
           valor={dinero(act.bruto, moneda, true)}
           delta={variacion(act.bruto, ant.bruto)}
           icono={DollarSign}
-          tono="blue"
+          tono="volt"
           sparkline={sparkBruto}
+          destacada
         />
         <KpiCard
           titulo="Facturación neta"
