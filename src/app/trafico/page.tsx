@@ -1,12 +1,14 @@
 "use client";
 
 import { useMemo } from "react";
-import { Activity, MousePointerClick, ShoppingBag, Users } from "lucide-react";
+import { Activity, Download, MousePointerClick, ShoppingBag, Users } from "lucide-react";
 import { usePanel } from "@/components/contexto-panel";
 import { KpiCard } from "@/components/kpi-card";
 import { TraficoTiempo } from "@/components/graficos/trafico-tiempo";
+import { EmbudoConversion } from "@/components/graficos/embudo-conversion";
 import { compacto, numero, porcentaje } from "@/lib/formato";
 import { variacion } from "@/lib/metricas";
+import { exportarTraficoCSV } from "@/lib/exportar";
 
 export default function PaginaTrafico() {
   const { marca, actual, anterior, resumenActual, resumenAnterior, factorPeriodo } = usePanel();
@@ -79,18 +81,39 @@ export default function PaginaTrafico() {
         />
       </section>
 
-      {/* Gráfico de tráfico */}
-      <TraficoTiempo dias={actual} />
+      {/* Gráfico de tráfico + Embudo de conversión */}
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
+        <div className="xl:col-span-7">
+          <TraficoTiempo dias={actual} />
+        </div>
+        <div className="xl:col-span-5">
+          <EmbudoConversion
+            sesiones={resumenActual.sesiones}
+            usuarios={usuariosAct}
+            ordenesWeb={convWebAct}
+          />
+        </div>
+      </div>
 
       {/* Tabla fuente / medio */}
       <section className="card-elevated rounded-2xl p-4 sm:p-5">
-        <div className="mb-4">
-          <h2 className="text-sm font-semibold text-slate-950">
-            Adquisición por fuente / medio
-          </h2>
-          <p className="mt-0.5 text-xs text-slate-500">
-            Atribución UTM en sitio web propio (Google Analytics 4)
-          </p>
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-sm font-semibold text-slate-950">
+              Adquisición por fuente / medio
+            </h2>
+            <p className="mt-0.5 text-xs text-slate-500">
+              Atribución UTM en sitio web propio (Google Analytics 4)
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => exportarTraficoCSV(marca, factorPeriodo)}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#e6e3ec] bg-white px-3 py-1.5 text-xs font-bold text-[#0b0914] transition hover:bg-[#f4f1fc]"
+          >
+            <Download className="h-3.5 w-3.5 text-[#5b21b6]" />
+            Exportar CSV
+          </button>
         </div>
 
         <div className="overflow-x-auto">
@@ -119,7 +142,7 @@ export default function PaginaTrafico() {
                       <div className="flex items-center gap-2.5">
                         <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100">
                           <div
-                            className="h-full rounded-full bg-indigo-500"
+                            className="h-full rounded-full bg-[#5b21b6]"
                             style={{ width: `${Math.min(100, share * 100)}%` }}
                           />
                         </div>

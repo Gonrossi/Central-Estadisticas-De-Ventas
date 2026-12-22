@@ -1,30 +1,43 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import {
   AlertTriangle,
   ArrowRight,
+  Building2,
+  CalendarDays,
   DollarSign,
+  FileSpreadsheet,
   Info,
+  LayoutDashboard,
   Megaphone,
   Plug,
+  Plus,
   ShoppingBag,
   Sparkles,
   TrendingUp,
 } from "lucide-react";
 import { usePanel } from "@/components/contexto-panel";
+import { AvatarMarca } from "@/components/avatar-marca";
 import { KpiCard } from "@/components/kpi-card";
 import { MixCanales } from "@/components/graficos/mix-canales";
 import { SerieVentasInversion } from "@/components/graficos/serie-ventas-inversion";
+import { CascadaRentabilidad } from "@/components/graficos/cascada-rentabilidad";
+import { MapaSemanal } from "@/components/graficos/mapa-semanal";
 import { BADGE_ADS, COLOR_ADS, COLOR_CANAL, NOMBRE_ADS, NOMBRE_CANAL } from "@/components/etiquetas";
 import { CANALES_ADS, CANALES_VENTA } from "@/lib/demo/datos";
 import { decimal, dinero, numero, porcentaje } from "@/lib/formato";
-import { convertir, variacion } from "@/lib/metricas";
+import { convertir, cortarPeriodo, resumir, variacion } from "@/lib/metricas";
+
+type ModoResumen = "ejecutivo" | "semanal" | "empresas";
 
 export default function PaginaResumen() {
   const {
     marca,
+    marcas,
+    marcaId,
+    setMarcaId,
     actual,
     resumenActual,
     resumenAnterior,
@@ -32,7 +45,9 @@ export default function PaginaResumen() {
     periodo,
     factorPeriodo,
     cambioPromedio,
+    abrirModalMarca,
   } = usePanel();
+  const [modoVista, setModoVista] = useState<ModoResumen>("ejecutivo");
 
   const sparklines = useMemo(() => {
     const paso = Math.max(1, Math.floor(actual.length / 24));
@@ -83,27 +98,75 @@ export default function PaginaResumen() {
   const conexionReconectar = marca.conexiones.find((c) => c.estado === "reconectar");
   const totalInversionAds = resumenActual.inversion || 1;
 
+  const resumenEmpresas = useMemo(() => {
+    return marcas.map((m) => {
+      const { actual: actM, anterior: antM } = cortarPeriodo(m.dias, periodo);
+      const rAct = resumir(actM, moneda);
+      const rAnt = resumir(antM, moneda);
+      return {
+        marca: m,
+        resumen: rAct,
+        deltaFact: variacion(rAct.facturacion, rAnt.facturacion),
+        activas: m.conexiones.filter((c) => c.estado === "activa").length,
+      };
+    });
+  }, [marcas, periodo, moneda]);
+
   return (
     <div className="space-y-5">
-      {/* Tira compacta de estado */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#ddd4f7] bg-gradient-to-r from-[#f4f1fc] via-[#faf8ff] to-white px-4 py-2.5 text-xs text-[#3f3b4d]">
-        <div className="flex items-center gap-2">
+      {/* Tira compacta de estado + selector de modo de vista */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#ddd4f7] bg-gradient-to-r from-[#f4f1fc] via-[#faf8ff] to-white px-4 py-2.5 text-xs text-[#3f3b4d]">
+        <div className="flex items-center gap-2.5">
           <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#5b21b6] text-white">
             <Sparkles className="h-3.5 w-3.5" />
           </span>
           <span>
-            <strong className="text-[#0a0a0f]">Datos de demostración</strong> de{" "}
-            <strong className="text-[#0a0a0f]">{marca.nombre}</strong>{" "}
-            ({moneda === "USD" ? "convertido al TC diario" : "en ARS nominales"}).
+            <strong className="text-[#0a0a0f]">{marca.nombre}</strong> ·{" "}
+            {moneda === "USD" ? "convertido al TC diario" : "en ARS nominales"} ·{" "}
+            <Link href="/reportes" className="font-bold text-[#5b21b6] hover:underline">
+              Generar PDF / CSV
+            </Link>
           </span>
         </div>
-        <Link
-          href="/conexiones"
-          className="inline-flex items-center gap-1 rounded-lg bg-[#0b0914] px-3 py-1 text-[11px] font-bold text-[#00e5a0] transition hover:bg-[#1e1833]"
-        >
-          Conectar cuentas reales
-          <ArrowRight className="h-3 w-3" />
-        </Link>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {/* Selector de perspectiva visual */}
+          <div
+            className="inline-flex rounded-xl border border-[#e6e3ec] bg-white p-0.5"
+            role="group"
+            aria-label="Modo de vista del resumen"
+          >
+            {(
+              [
+                ["ejecutivo", "Ejecutivo", LayoutDashboard],
+                ["semanal", "Mapa semanal", CalendarDays],
+                ["empresas", `Empresas (${marcas.length})`, Building2],
+              ] as const
+            ).map(([id, label, Icon]) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setModoVista(id)}
+                className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
+                  modoVista === id
+                    ? "bg-[#5b21b6] text-white shadow-xs"
+                    : "text-[#524c63] hover:text-[#0b0914]"
+                }`}
+              >
+                <Icon className="h-3 w-3" />
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <Link
+            href="/reportes"
+            className="inline-flex items-center gap-1 rounded-lg bg-[#0b0914] px-3 py-1.5 text-[11px] font-bold text-[#00e5a0] transition hover:bg-[#1e1833]"
+          >
+            <FileSpreadsheet className="h-3 w-3" />
+            Reportes
+          </Link>
+        </div>
       </div>
 
       {/* KPIs ejecutivos con tarjeta protagonista Obsidiana + Menta */}
@@ -222,6 +285,154 @@ export default function PaginaResumen() {
         </Link>
       </section>
 
+      {/* Vista dinámica según modo seleccionado */}
+      {modoVista === "empresas" ? (
+        <section className="card-elevated rounded-2xl p-4 sm:p-5">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="text-sm font-bold text-[#0b0914]">
+                Comparativa Multi-Empresa (Vista Agencia)
+              </h2>
+              <p className="mt-0.5 text-xs text-[#70688a]">
+                Gestioná todas tus empresas con su logo propio y alterná de panel en un clic
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => abrirModalMarca("nueva")}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#5b21b6] px-3.5 py-2 text-xs font-extrabold text-white shadow-xs transition hover:bg-[#4c1d95]"
+            >
+              <Plus className="h-3.5 w-3.5 text-[#00e5a0]" />
+              Sumar empresa / logo
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {resumenEmpresas.map(({ marca: m, resumen: r, deltaFact, activas }) => {
+              const esActiva = m.id === marcaId;
+              return (
+                <div
+                  key={m.id}
+                  className={`flex flex-col justify-between rounded-2xl border p-4 transition ${
+                    esActiva
+                      ? "border-[#5b21b6] bg-[#0b0914] text-white shadow-lg"
+                      : "border-[#e8e5f2] bg-[#f9f8fc] text-[#0b0914] hover:border-[#c4b5fd] hover:bg-white"
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex min-w-0 items-center gap-3">
+                        <AvatarMarca
+                          id={m.id}
+                          nombre={m.nombre}
+                          logoUrl={m.logoUrl}
+                          logoFondo={m.logoFondo}
+                          tamano="md"
+                        />
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-black">{m.nombre}</p>
+                          <p
+                            className={`truncate text-[11px] ${
+                              esActiva ? "text-[#b7b0ce]" : "text-[#70688a]"
+                            }`}
+                          >
+                            {m.rubro} · {m.sitioML}
+                          </p>
+                        </div>
+                      </div>
+                      {esActiva ? (
+                        <span className="shrink-0 rounded-full bg-[#00e5a0] px-2 py-0.5 text-[10px] font-extrabold text-[#0b0914]">
+                          ACTIVA
+                        </span>
+                      ) : null}
+                    </div>
+
+                    <div className="mt-4 grid grid-cols-3 gap-2 tabular-nums">
+                      <div>
+                        <p className={`text-[10px] ${esActiva ? "text-[#8e86a8]" : "text-[#70688a]"}`}>
+                          Facturación
+                        </p>
+                        <p className="mt-0.5 text-sm font-black">
+                          {dinero(r.facturacion, moneda, true)}
+                        </p>
+                        {deltaFact !== null ? (
+                          <p className="text-[10px] font-bold text-[#00c48c]">
+                            {deltaFact >= 0 ? "+" : ""}
+                            {porcentaje(deltaFact)}
+                          </p>
+                        ) : null}
+                      </div>
+                      <div>
+                        <p className={`text-[10px] ${esActiva ? "text-[#8e86a8]" : "text-[#70688a]"}`}>
+                          MER global
+                        </p>
+                        <p
+                          className={`mt-0.5 text-sm font-black ${
+                            esActiva ? "text-[#00e5a0]" : "text-[#5b21b6]"
+                          }`}
+                        >
+                          {decimal(r.mer)}x
+                        </p>
+                        <p className={`text-[10px] ${esActiva ? "text-[#8e86a8]" : "text-[#70688a]"}`}>
+                          {numero(r.ordenes)} órd.
+                        </p>
+                      </div>
+                      <div>
+                        <p className={`text-[10px] ${esActiva ? "text-[#8e86a8]" : "text-[#70688a]"}`}>
+                          Fuentes
+                        </p>
+                        <p className="mt-0.5 text-sm font-black">{activas}</p>
+                        <p className={`text-[10px] ${esActiva ? "text-[#8e86a8]" : "text-[#70688a]"}`}>
+                          conectadas
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-4 flex items-center justify-between gap-2 border-t border-white/10 pt-3">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMarcaId(m.id);
+                        abrirModalMarca("logo");
+                      }}
+                      className={`text-[11px] font-bold hover:underline ${
+                        esActiva ? "text-[#00e5a0]" : "text-[#5b21b6]"
+                      }`}
+                    >
+                      {m.logoUrl ? "Cambiar logo" : "+ Subir logo"}
+                    </button>
+                    {!esActiva ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setMarcaId(m.id);
+                          setModoVista("ejecutivo");
+                        }}
+                        className="rounded-lg bg-[#5b21b6] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#4c1d95]"
+                      >
+                        Abrir panel →
+                      </button>
+                    ) : (
+                      <Link
+                        href="/reportes"
+                        className="rounded-lg bg-white/10 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-white/20"
+                      >
+                        Ver PDF →
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      ) : null}
+
+      {modoVista === "semanal" ? (
+        <MapaSemanal dias={actual} moneda={moneda} />
+      ) : null}
+
       {/* Gráfico principal + Mix de canales */}
       <section className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         <div className="xl:col-span-2">
@@ -229,6 +440,11 @@ export default function PaginaResumen() {
         </div>
         <MixCanales resumen={resumenActual} moneda={moneda} />
       </section>
+
+      {/* Cascada de rentabilidad operativa en vista ejecutiva */}
+      {modoVista === "ejecutivo" ? (
+        <CascadaRentabilidad resumen={resumenActual} moneda={moneda} />
+      ) : null}
 
       {/* Rendimiento por plataforma de anuncios + Productos top */}
       <section className="grid grid-cols-1 gap-4 xl:grid-cols-2">

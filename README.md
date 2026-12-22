@@ -15,16 +15,17 @@ Toda la identidad de marca, pantallas editables en OpenPencil, arquitectura y pa
 ## Qué incluye el repositorio
 
 ### 1. Panel web adaptable (`src/app/`)
-- **Resumen (`/`)**: facturación bruta y neta, inversión publicitaria, **MER global**, órdenes, ticket promedio, gráfico ventas vs. inversión, mix de canales, resumen de pauta y top productos por SKU.
-- **Ventas (`/ventas`)**: evolución diaria apilada por canal (Mercado Libre, Tiendanube, Shopify), comisiones estimadas y ticket promedio.
-- **Publicidad (`/publicidad`)**: inversión vs. valor reportado por plataforma y detalle por campaña.
-- **Tráfico (`/trafico`)**: sesiones GA4, órdenes en tienda propia y tabla fuente/medio.
-- **Productos (`/productos`)**: catálogo unificado por SKU entre Mercado Libre y tienda propia, margen estimado y alertas de stock bajo.
-- **Conexiones (`/conexiones`)**: estado de integraciones, selector de sitio de Mercado Libre (`MLA` a `MPE`), requisitos de Fase 0 e inicio de flujo OAuth.
-- **Multi-marca y multi-moneda**: selector de marcas (modo agencia) y conversión diaria **ARS / USD** para comparar períodos sin distorsión inflacionaria.
+- **Resumen (`/`)**: 3 vistas intercambiables (*Ejecutivo* con cascada de rentabilidad P&L, *Mapa semanal* de intensidad Lun–Dom y *Multi-Empresa* lado a lado con logos de cada marca), KPIs con sparklines, MER global, mix de canales y top SKUs.
+- **Ventas (`/ventas`)**: evolución diaria apilada o ritmo semanal, cascada operativa, comisiones estimadas y exportación CSV.
+- **Publicidad (`/publicidad`)**: inversión vs. valor por plataforma, **simulador interactivo de presupuesto Ads**, detalle ordenable por campaña y exportación CSV.
+- **Tráfico (`/trafico`)**: sesiones GA4, **embudo de conversión visual**, tabla fuente/medio UTM y exportación CSV.
+- **Productos (`/productos`)**: catálogo unificado por SKU, **matriz estratégica de 4 cuadrantes**, días estimados de cobertura de stock y exportación CSV.
+- **Reportes (`/reportes`)**: 4 plantillas ejecutivas (*Ejecutivo*, *Performance Ads*, *SKU & Stock*, *Consolidado Agencia*), membrete imprimible a **PDF con el logo de cada empresa** (opción marca blanca), resumen listo para WhatsApp, descargas CSV para Excel y envíos automáticos programados.
+- **Conexiones (`/conexiones`)**: monitor de salud de sincronización, reconexión interactiva, drawer de configuración por conector (scopes OAuth solo lectura, frecuencia, backfill histórico), selector de sitio ML (`MLA` a `MPE`) e historial de ejecuciones.
+- **Logos de empresas y multi-marca**: modal global para subir el logo de cada empresa (PNG/SVG/JPG/WebP o URL), personalizar fondo del contenedor y sumar nuevas empresas cliente al portal.
 
-### 2. Páginas públicas requeridas para Fase 0 (Meta / Google / ML)
-- **Landing comercial (`/landing`)**
+### 2. Web de inicio y páginas públicas requeridas para Fase 0 (Meta / Google / ML)
+- **Web de inicio comercial (`/inicio` y `/landing`)**: hero interactivo con mockup en vivo (`ARS / USD`, *Pulso*, *Marca blanca*, *Alertas*), cobertura LATAM, comparativa Antes vs. Con Unifique, galería interactiva de módulos, calculadora de MER/ahorro, planes con toggle mensual/anual, FAQ y formulario de onboarding.
 - **Política de privacidad (`/privacidad`)** — redactada para App Review de Meta, verificación OAuth de Google y normativa LATAM (Ley 25.326, LGPD, LFPDPPP).
 - **Términos de servicio (`/terminos`)**
 - **Acceso / Registro (`/login`)** — conectado a Supabase Auth con acceso directo al modo demo.

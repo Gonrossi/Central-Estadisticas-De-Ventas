@@ -1,18 +1,22 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { DollarSign, Percent, Receipt, ShoppingBag } from "lucide-react";
+import { DollarSign, Download, Percent, Receipt, ShoppingBag } from "lucide-react";
 import { usePanel } from "@/components/contexto-panel";
 import { KpiCard } from "@/components/kpi-card";
 import { VentasPorCanalTiempo } from "@/components/graficos/ventas-por-canal-tiempo";
+import { CascadaRentabilidad } from "@/components/graficos/cascada-rentabilidad";
+import { MapaSemanal } from "@/components/graficos/mapa-semanal";
 import { BADGE_CANAL, COLOR_CANAL, NOMBRE_CANAL } from "@/components/etiquetas";
 import { CANALES_VENTA, type CanalVenta } from "@/lib/demo/datos";
 import { convertir, variacion } from "@/lib/metricas";
 import { dinero, numero, porcentaje } from "@/lib/formato";
+import { exportarVentasCSV } from "@/lib/exportar";
 
 export default function PaginaVentas() {
-  const { actual, anterior, moneda } = usePanel();
+  const { marca, actual, anterior, resumenActual, moneda } = usePanel();
   const [canalActivo, setCanalActivo] = useState<CanalVenta | "todos">("todos");
+  const [vistaGrafico, setVistaGrafico] = useState<"evolucion" | "semanal">("evolucion");
 
   const canalesFiltrados = useMemo(
     () => (canalActivo === "todos" ? CANALES_VENTA : [canalActivo]),
@@ -83,37 +87,74 @@ export default function PaginaVentas() {
 
   return (
     <div className="space-y-5">
-      {/* Filtro por canal */}
-      <div className="flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          onClick={() => setCanalActivo("todos")}
-          className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
-            canalActivo === "todos"
-              ? "bg-slate-950 text-white shadow-xs"
-              : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
-          }`}
-        >
-          Todos los canales
-        </button>
-        {CANALES_VENTA.map((c) => (
+      {/* Filtro por canal + cambio de vista + exportar */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
-            key={c}
             type="button"
-            onClick={() => setCanalActivo(c)}
-            className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
-              canalActivo === c
-                ? "bg-slate-950 text-white shadow-xs"
-                : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+            onClick={() => setCanalActivo("todos")}
+            className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition ${
+              canalActivo === "todos"
+                ? "bg-[#5b21b6] text-white shadow-xs"
+                : "border border-[#e6e3ec] bg-white text-[#524c63] hover:bg-[#f9f8fc]"
             }`}
           >
-            <span
-              className="h-2 w-2 rounded-full"
-              style={{ backgroundColor: COLOR_CANAL[c] }}
-            />
-            {NOMBRE_CANAL[c]}
+            Todos los canales
           </button>
-        ))}
+          {CANALES_VENTA.map((c) => (
+            <button
+              key={c}
+              type="button"
+              onClick={() => setCanalActivo(c)}
+              className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition ${
+                canalActivo === c
+                  ? "bg-[#5b21b6] text-white shadow-xs"
+                  : "border border-[#e6e3ec] bg-white text-[#524c63] hover:bg-[#f9f8fc]"
+              }`}
+            >
+              <span
+                className="h-2 w-2 rounded-full"
+                style={{ backgroundColor: COLOR_CANAL[c] }}
+              />
+              {NOMBRE_CANAL[c]}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-2">
+          <div className="inline-flex rounded-xl border border-[#e6e3ec] bg-[#f2eff7] p-0.5">
+            <button
+              type="button"
+              onClick={() => setVistaGrafico("evolucion")}
+              className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
+                vistaGrafico === "evolucion"
+                  ? "bg-white text-[#0b0914] shadow-xs"
+                  : "text-[#70688a]"
+              }`}
+            >
+              Evolución diaria
+            </button>
+            <button
+              type="button"
+              onClick={() => setVistaGrafico("semanal")}
+              className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
+                vistaGrafico === "semanal"
+                  ? "bg-white text-[#0b0914] shadow-xs"
+                  : "text-[#70688a]"
+              }`}
+            >
+              Ritmo semanal
+            </button>
+          </div>
+          <button
+            type="button"
+            onClick={() => exportarVentasCSV(marca, actual, moneda)}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#e6e3ec] bg-white px-3 py-1.5 text-xs font-bold text-[#0b0914] transition hover:bg-[#f4f1fc]"
+          >
+            <Download className="h-3.5 w-3.5 text-[#5b21b6]" />
+            CSV
+          </button>
+        </div>
       </div>
 
       {/* KPIs */}
@@ -154,8 +195,15 @@ export default function PaginaVentas() {
         />
       </section>
 
-      {/* Gráfico apilado / líneas */}
-      <VentasPorCanalTiempo dias={actual} moneda={moneda} canalActivo={canalActivo} />
+      {/* Gráfico principal (evolución o mapa semanal) */}
+      {vistaGrafico === "evolucion" ? (
+        <VentasPorCanalTiempo dias={actual} moneda={moneda} canalActivo={canalActivo} />
+      ) : (
+        <MapaSemanal dias={actual} moneda={moneda} />
+      )}
+
+      {/* Cascada de rentabilidad operativa */}
+      <CascadaRentabilidad resumen={resumenActual} moneda={moneda} />
 
       {/* Tabla comparativa de canales */}
       <section className="card-elevated rounded-2xl p-4 sm:p-5">

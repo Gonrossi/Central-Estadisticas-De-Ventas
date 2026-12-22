@@ -189,7 +189,23 @@ export interface ConexionDemo {
   sitio?: string;
   ultimoSync?: string;
   nota?: string;
+  frecuencia?: "15m" | "1h" | "6h" | "24h";
+  ventanaDias?: 30 | 90 | 180;
+  registrosSync?: number;
 }
+
+export interface SyncLogDemo {
+  id: string;
+  plataforma: ConexionDemo["plataforma"];
+  fecha: string;
+  tipo: "incremental" | "backfill" | "webhook";
+  estado: "ok" | "error";
+  registros: number;
+  duracionMs: number;
+  detalle: string;
+}
+
+export type FondoLogoMarca = "claro" | "oscuro" | "transparente";
 
 export interface MarcaDemo {
   id: string;
@@ -197,6 +213,9 @@ export interface MarcaDemo {
   rubro: string;
   pais: string;
   sitioML: string;
+  logoUrl?: string;
+  logoFondo?: FondoLogoMarca;
+  esPersonalizada?: boolean;
   dias: DiaDemo[];
   productos: ProductoDemo[];
   campanas: CampanaDemo[];
@@ -321,5 +340,113 @@ export const MARCAS_DEMO: MarcaDemo[] = [
 
 export function obtenerMarcaDemo(id?: string): MarcaDemo {
   return MARCAS_DEMO.find((m) => m.id === id) ?? MARCAS_DEMO[0];
+}
+
+function hashTexto(texto: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < texto.length; i++) {
+    h ^= texto.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return Math.abs(h);
+}
+
+export interface NuevaMarcaInput {
+  id?: string;
+  nombre: string;
+  rubro: string;
+  pais: string;
+  sitioML: string;
+  logoUrl?: string;
+  logoFondo?: FondoLogoMarca;
+}
+
+/**
+ * Construye una marca personalizada con serie determinista de 180 días para
+ * probar de inmediato el portal multi-empresa y los reportes con logo propio.
+ */
+export function crearMarcaPersonalizada(input: NuevaMarcaInput): MarcaDemo {
+  const limpio = input.nombre.trim() || "Mi Empresa";
+  const slugBase = limpio
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+  const h = hashTexto(`${limpio}-${input.sitioML}`);
+  const id = input.id ?? `${slugBase || "empresa"}-${(h % 9000) + 1000}`;
+
+  const factorML = 0.55 + (h % 70) / 100;
+  const factorWeb = 0.65 + ((h >> 4) % 85) / 100;
+  const factorAds = 0.6 + ((h >> 8) % 65) / 100;
+  const prefijoSku = (slugBase.slice(0, 3) || "EMP").toUpperCase();
+  const handle = (slugBase.replace(/-/g, "") || "empresa").slice(0, 18);
+
+  return {
+    id,
+    nombre: limpio,
+    rubro: input.rubro.trim() || "Comercio electrónico",
+    pais: input.pais || "Argentina",
+    sitioML: input.sitioML || "MLA",
+    logoUrl: input.logoUrl,
+    logoFondo: input.logoFondo ?? "claro",
+    esPersonalizada: true,
+    dias: escalarDias(DIAS_DEMO, factorML, factorWeb, factorAds),
+    productos: PRODUCTOS_DEMO.slice(0, 5).map((p, idx) => ({
+      ...p,
+      sku: `${prefijoSku}-${101 + idx}`,
+      unidades: {
+        mercadolibre: Math.max(8, Math.round(p.unidades.mercadolibre * factorML)),
+        tiendanube: Math.max(4, Math.round(p.unidades.tiendanube * factorWeb)),
+        shopify: Math.max(2, Math.round(p.unidades.shopify * factorWeb * 0.8)),
+      },
+    })),
+    campanas: CAMPANAS_DEMO.slice(0, 6).map((c) => ({
+      ...c,
+      gasto: Math.round(c.gasto * factorAds),
+      valor: Math.round(c.valor * factorAds),
+      clics: Math.round(c.clics * factorAds),
+      conversiones: Math.max(5, Math.round(c.conversiones * factorAds)),
+    })),
+    fuentesTrafico: FUENTES_TRAFICO_DEMO.map((f) => ({
+      ...f,
+      sesiones: Math.round(f.sesiones * factorWeb),
+      conversiones: Math.max(4, Math.round(f.conversiones * factorWeb)),
+    })),
+    conexiones: [
+      { plataforma: "mercadolibre", estado: "activa", cuenta: `${handle.toUpperCase()}_OFICIAL`, sitio: input.sitioML || "MLA", ultimoSync: "Hace 10 min", frecuencia: "15m", ventanaDias: 180, registrosSync: 1840 },
+      { plataforma: "meta", estado: "activa", cuenta: `Ad Account · ${limpio}`, ultimoSync: "Hace 16 min", frecuencia: "1h", ventanaDias: 90, registrosSync: 620 },
+      { plataforma: "ga4", estado: "activa", cuenta: `${handle}.com (GA4)`, ultimoSync: "Hace 22 min", frecuencia: "1h", ventanaDias: 180, registrosSync: 1210 },
+      { plataforma: "google_ads", estado: "no_conectada", nota: "Lista para vincular en Fase 2" },
+      { plataforma: "tiendanube", estado: "activa", cuenta: `${handle}.mitiendanube.com`, ultimoSync: "Hace 15 min", frecuencia: "15m", ventanaDias: 180, registrosSync: 940 },
+      { plataforma: "shopify", estado: "no_conectada", nota: "Opcional si usás tienda propia Shopify" },
+      { plataforma: "tiktok", estado: "no_conectada", nota: "Disponible en Fase 3" },
+      { plataforma: "mercado_ads", estado: "no_conectada", nota: "Disponible en Fase 3" },
+    ],
+  };
+}
+
+export function generarLogsSyncIniciales(marca: MarcaDemo): SyncLogDemo[] {
+  const logs: SyncLogDemo[] = [];
+  const horarios = ["19/12 · 15:48", "19/12 · 15:30", "19/12 · 14:45", "19/12 · 13:15", "19/12 · 09:00"];
+  let idx = 0;
+  for (const c of marca.conexiones) {
+    if (c.estado === "no_conectada") continue;
+    logs.push({
+      id: `${marca.id}-${c.plataforma}-1`,
+      plataforma: c.plataforma,
+      fecha: horarios[idx % horarios.length],
+      tipo: c.plataforma === "mercadolibre" ? "webhook" : "incremental",
+      estado: c.estado === "reconectar" ? "error" : "ok",
+      registros: c.estado === "reconectar" ? 0 : (c.registrosSync ?? 320 + idx * 145),
+      duracionMs: c.estado === "reconectar" ? 410 : 820 + idx * 190,
+      detalle:
+        c.estado === "reconectar"
+          ? c.nota ?? "Token vencido — requiere re-autorización OAuth"
+          : `Sincronización incremental completada (${c.cuenta ?? c.plataforma})`,
+    });
+    idx++;
+  }
+  return logs;
 }
 

@@ -8,7 +8,7 @@
 | Archivo | Contenido |
 |---|---|
 | [`design/unifique-marca.fig`](../design/unifique-marca.fig) | Brand Book editable en OpenPencil: comparativa de 3 gamas recomendadas para Violeta (Paleta A aplicada + Alternativas B y C), logotipo **"Nexo U"**, 18 variables nativas de color, tipografía y 8 componentes base. |
-| [`design/unifique-pantallas.fig`](../design/unifique-pantallas.fig) | Pantallas editables en OpenPencil: Resumen Desktop (`1440×860`), Resumen Móvil (`390×844`) y Landing Pública oscura (`1440×760`). |
+| [`design/unifique-pantallas.fig`](../design/unifique-pantallas.fig) | Pantallas editables en OpenPencil: Resumen Desktop (`1440×860`), Resumen Móvil (`390×844`), Web de Inicio Comercial (`1440×760`) y Centro de Reportes Marca Blanca con Logo de Empresa (`1440×620`). |
 | [`design/unifique-tokens.css`](../design/unifique-tokens.css) | Tokens CSS exportados directamente desde OpenPencil (`openpencil tokens`). |
 | [`public/brand/`](../public/brand/) | Assets vectoriales SVG oficiales (`unifique-isotipo.svg`, `unifique-logo-dark.svg`, `unifique-logo-light.svg`). |
 

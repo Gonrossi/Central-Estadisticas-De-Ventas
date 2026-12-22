@@ -5,6 +5,7 @@ import {
   AlertTriangle,
   ArrowDownUp,
   Boxes,
+  Download,
   Package,
   Percent,
   Search,
@@ -13,13 +14,15 @@ import { usePanel } from "@/components/contexto-panel";
 import { KpiCard } from "@/components/kpi-card";
 import { COLOR_CANAL } from "@/components/etiquetas";
 import { dinero, numero, porcentaje } from "@/lib/formato";
+import { exportarProductosCSV } from "@/lib/exportar";
 
-type CampoOrdenProd = "ingresos" | "margenPct" | "stock" | "tendencia" | "totalUnidades";
+type CampoOrdenProd = "ingresos" | "margenPct" | "stock" | "tendencia" | "totalUnidades" | "diasStock";
+type CuadranteProd = "todos" | "estrellas" | "alto_margen" | "reponer";
 
 export default function PaginaProductos() {
-  const { marca, moneda, factorPeriodo, cambioPromedio } = usePanel();
+  const { marca, moneda, periodo, factorPeriodo, cambioPromedio } = usePanel();
   const [busqueda, setBusqueda] = useState("");
-  const [soloStockBajo, setSoloStockBajo] = useState(false);
+  const [cuadrante, setCuadrante] = useState<CuadranteProd>("todos");
   const [ordenPor, setOrdenPor] = useState<CampoOrdenProd>("ingresos");
   const [ordenAsc, setOrdenAsc] = useState(false);
 
@@ -36,6 +39,8 @@ export default function PaginaProductos() {
       const costoTotal = aMoneda(totalUnidades * p.costo);
       const margenBruto = ingresos - costoTotal;
       const margenPct = ingresos > 0 ? margenBruto / ingresos : 0;
+      const ventaDiaria = totalUnidades / Math.max(1, periodo);
+      const diasStock = ventaDiaria > 0 ? Math.max(1, Math.round(p.stock / ventaDiaria)) : 99;
       return {
         ...p,
         ml,
@@ -45,14 +50,31 @@ export default function PaginaProductos() {
         ingresos,
         margenBruto,
         margenPct,
+        diasStock,
       };
     });
-  }, [marca.productos, moneda, factorPeriodo, cambioPromedio]);
+  }, [marca.productos, moneda, periodo, factorPeriodo, cambioPromedio]);
+
+  const conteosMatriz = useMemo(() => {
+    const ingProm =
+      productos.reduce((s, p) => s + p.ingresos, 0) / Math.max(1, productos.length);
+    return {
+      estrellas: productos.filter((p) => p.ingresos >= ingProm && p.margenPct >= 0.5).length,
+      altoMargen: productos.filter((p) => p.margenPct >= 0.55).length,
+      reponer: productos.filter((p) => p.stock <= 15 || p.diasStock <= 14).length,
+      ingProm,
+    };
+  }, [productos]);
 
   const filtrados = useMemo(() => {
     const q = busqueda.trim().toLowerCase();
     return productos
-      .filter((p) => (!soloStockBajo ? true : p.stock <= 15))
+      .filter((p) => {
+        if (cuadrante === "estrellas") return p.ingresos >= conteosMatriz.ingProm && p.margenPct >= 0.5;
+        if (cuadrante === "alto_margen") return p.margenPct >= 0.55;
+        if (cuadrante === "reponer") return p.stock <= 15 || p.diasStock <= 14;
+        return true;
+      })
       .filter(
         (p) =>
           !q ||
@@ -60,7 +82,7 @@ export default function PaginaProductos() {
           p.sku.toLowerCase().includes(q),
       )
       .sort((a, b) => (ordenAsc ? a[ordenPor] - b[ordenPor] : b[ordenPor] - a[ordenPor]));
-  }, [productos, busqueda, soloStockBajo, ordenPor, ordenAsc]);
+  }, [productos, busqueda, cuadrante, conteosMatriz.ingProm, ordenPor, ordenAsc]);
 
   function cambiarOrden(campo: CampoOrdenProd) {
     if (ordenPor === campo) {
@@ -125,6 +147,66 @@ export default function PaginaProductos() {
         />
       </section>
 
+      {/* Matriz estratégica interactiva por SKU */}
+      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {[
+          {
+            id: "todos" as const,
+            titulo: "Catálogo completo",
+            valor: productos.length,
+            sub: "Todos los SKUs activos",
+            color: "border-[#5b21b6]",
+          },
+          {
+            id: "estrellas" as const,
+            titulo: "SKUs estrella",
+            valor: conteosMatriz.estrellas,
+            sub: "Alta venta + margen ≥ 50%",
+            color: "border-[#00c48c]",
+          },
+          {
+            id: "alto_margen" as const,
+            titulo: "Alto margen",
+            valor: conteosMatriz.altoMargen,
+            sub: "Margen ≥ 55% (escalar pauta)",
+            color: "border-[#06b6d4]",
+          },
+          {
+            id: "reponer" as const,
+            titulo: "Reponer urgente",
+            valor: conteosMatriz.reponer,
+            sub: "≤ 15 u. o ≤ 14 días cobertura",
+            color: "border-[#ffb800]",
+          },
+        ].map((item) => {
+          const activo = cuadrante === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setCuadrante(item.id)}
+              className={`rounded-2xl border-l-4 p-3.5 text-left transition ${item.color} ${
+                activo
+                  ? "bg-[#0b0914] text-white shadow-md"
+                  : "card-elevated text-[#0b0914] hover:bg-white"
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <span
+                  className={`text-[11px] font-bold ${activo ? "text-[#00e5a0]" : "text-[#70688a]"}`}
+                >
+                  {item.titulo}
+                </span>
+                <span className="text-lg font-black tabular-nums">{item.valor}</span>
+              </div>
+              <p className={`mt-1 text-[11px] ${activo ? "text-[#b7b0ce]" : "text-[#70688a]"}`}>
+                {item.sub}
+              </p>
+            </button>
+          );
+        })}
+      </section>
+
       {/* Tabla catálogo unificado */}
       <section className="card-elevated rounded-2xl p-4 sm:p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -145,27 +227,23 @@ export default function PaginaProductos() {
                 value={busqueda}
                 onChange={(e) => setBusqueda(e.target.value)}
                 placeholder="Buscar SKU o producto..."
-                className="w-56 rounded-xl border border-slate-200 bg-slate-50 py-1.5 pr-3 pl-8 text-xs text-slate-800 transition focus:border-blue-500 focus:bg-white focus:outline-none"
+                className="w-56 rounded-xl border border-[#e6e3ec] bg-[#f9f8fc] py-1.5 pr-3 pl-8 text-xs text-slate-800 transition focus:border-[#5b21b6] focus:bg-white focus:outline-none"
               />
             </div>
 
             <button
               type="button"
-              onClick={() => setSoloStockBajo((prev) => !prev)}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
-                soloStockBajo
-                  ? "bg-amber-100 text-amber-950 ring-1 ring-amber-300"
-                  : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
-              }`}
+              onClick={() => exportarProductosCSV(marca, moneda, factorPeriodo, cambioPromedio)}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#e6e3ec] bg-white px-3 py-1.5 text-xs font-bold text-[#0b0914] transition hover:bg-[#f4f1fc]"
             >
-              <AlertTriangle className="h-3.5 w-3.5" />
-              Stock bajo ({stockBajoCount})
+              <Download className="h-3.5 w-3.5 text-[#5b21b6]" />
+              Exportar CSV
             </button>
           </div>
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[780px] text-left text-xs">
+          <table className="w-full min-w-[840px] text-left text-xs">
             <thead>
               <tr className="border-b border-slate-100 text-[11px] font-semibold text-slate-500">
                 <th className="pb-2.5">Producto / SKU</th>
@@ -174,6 +252,7 @@ export default function PaginaProductos() {
                 <th className="pb-2.5 text-right">{botonOrden("ingresos", "Ingresos")}</th>
                 <th className="pb-2.5 text-right">{botonOrden("margenPct", "Margen")}</th>
                 <th className="pb-2.5 text-right">{botonOrden("stock", "Stock")}</th>
+                <th className="pb-2.5 text-right">{botonOrden("diasStock", "Cobertura")}</th>
                 <th className="pb-2.5 text-right">{botonOrden("tendencia", "Tendencia")}</th>
               </tr>
             </thead>
@@ -238,6 +317,19 @@ export default function PaginaProductos() {
                     </td>
                     <td className="py-3 text-right">
                       <span
+                        className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                          p.diasStock <= 7
+                            ? "bg-rose-50 text-rose-700"
+                            : p.diasStock <= 18
+                              ? "bg-amber-50 text-amber-800"
+                              : "bg-slate-100 text-slate-700"
+                        }`}
+                      >
+                        ~{p.diasStock} días
+                      </span>
+                    </td>
+                    <td className="py-3 text-right">
+                      <span
                         className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold ${
                           p.tendencia >= 0
                             ? "bg-emerald-50 text-emerald-700"
@@ -253,7 +345,7 @@ export default function PaginaProductos() {
               })}
               {filtrados.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-10 text-center text-slate-500">
+                  <td colSpan={8} className="py-10 text-center text-slate-500">
                     No se encontraron productos con ese filtro.
                   </td>
                 </tr>

@@ -58,3 +58,16 @@ body {
     radial-gradient(at 14% 82%, rgb(0 229 160 / 0.16) 0px, transparent 48%),
     radial-gradient(at 52% 0%, rgb(6 182 212 / 0.12) 0px, transparent 40%);
 }
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+  .card-elevated {
+    box-shadow: none !important;
+  }
+}
