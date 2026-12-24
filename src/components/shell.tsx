@@ -27,13 +27,13 @@ import { numero } from "@/lib/formato";
 import type { Moneda, Periodo } from "@/lib/metricas";
 
 const NAV_ITEMS = [
-  { href: "/", label: "Resumen", descripcion: "KPIs globales y MER", icon: BarChart3 },
-  { href: "/ventas", label: "Ventas", descripcion: "Canales y comisiones", icon: ShoppingBag },
-  { href: "/publicidad", label: "Publicidad", descripcion: "Meta, Google y TikTok", icon: Megaphone },
-  { href: "/trafico", label: "Tráfico", descripcion: "GA4 y embudo web", icon: Activity },
-  { href: "/productos", label: "Productos", descripcion: "SKUs unificados y stock", icon: Package },
-  { href: "/reportes", label: "Reportes", descripcion: "Informes, PDF y envíos", icon: FileSpreadsheet },
-  { href: "/conexiones", label: "Conexiones", descripcion: "OAuth e integraciones", icon: Plug },
+  { href: "/panel", label: "Resumen", descripcion: "KPIs globales y MER", icon: BarChart3 },
+  { href: "/panel/ventas", label: "Ventas", descripcion: "Canales y comisiones", icon: ShoppingBag },
+  { href: "/panel/publicidad", label: "Publicidad", descripcion: "Meta, Google y TikTok", icon: Megaphone },
+  { href: "/panel/trafico", label: "Tráfico", descripcion: "GA4 y embudo web", icon: Activity },
+  { href: "/panel/productos", label: "Productos", descripcion: "SKUs unificados y stock", icon: Package },
+  { href: "/panel/reportes", label: "Reportes", descripcion: "Informes, PDF y envíos", icon: FileSpreadsheet },
+  { href: "/panel/conexiones", label: "Conexiones", descripcion: "OAuth e integraciones", icon: Plug },
 ] as const;
 
 const NAV_MOVIL = [NAV_ITEMS[0], NAV_ITEMS[1], NAV_ITEMS[2], NAV_ITEMS[5], NAV_ITEMS[6]];
@@ -45,8 +45,6 @@ const PERIODOS: { valor: Periodo; etiqueta: string }[] = [
 ];
 
 const MONEDAS: Moneda[] = ["ARS", "USD"];
-
-const RUTAS_PUBLICAS = new Set(["/inicio", "/landing", "/privacidad", "/terminos", "/login"]);
 
 function metaRuta(pathname: string) {
   return NAV_ITEMS.find((n) => n.href === pathname) ?? NAV_ITEMS[0];
@@ -69,7 +67,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const [menuMovil, setMenuMovil] = useState(false);
   const [selectorAbierto, setSelectorAbierto] = useState(false);
 
-  if (RUTAS_PUBLICAS.has(pathname)) {
+  if (!pathname.startsWith("/panel")) {
     return <>{children}</>;
   }
 
@@ -83,7 +81,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-[#241e3b] bg-[#0b0914] text-zinc-200 lg:flex print:hidden">
         {/* Identidad */}
         <div className="flex h-16 items-center justify-between border-b border-[#241e3b] px-5">
-          <Link href="/" aria-label="Unifique Resumen">
+          <Link href="/panel" aria-label="Unifique Resumen">
             <LogoUnifique tamano={36} variante="dark" subtitulo="LATAM COMMERCE" />
           </Link>
           <span className="rounded-full bg-[#00e5a0] px-2 py-0.5 text-[10px] font-extrabold text-[#0b0914]">
@@ -235,7 +233,7 @@ export function Shell({ children }: { children: ReactNode }) {
                   />
                   {label}
                 </span>
-                {href === "/conexiones" && conexionesAlerta > 0 ? (
+                {href === "/panel/conexiones" && conexionesAlerta > 0 ? (
                   <span className="rounded-full bg-[#ffb800] px-1.5 py-0.5 text-[10px] font-extrabold text-[#0b0914]">
                     {conexionesAlerta}
                   </span>
@@ -268,7 +266,7 @@ export function Shell({ children }: { children: ReactNode }) {
           </div>
 
           <Link
-            href="/inicio"
+            href="/"
             className="flex items-center justify-between rounded-xl border border-[#2d254a] bg-[#161226] px-3 py-2 text-xs font-bold text-zinc-200 transition hover:border-[#5b21b6] hover:text-white"
           >
             <span className="flex items-center gap-2">
@@ -381,7 +379,7 @@ export function Shell({ children }: { children: ReactNode }) {
                       <Icon className={`h-4 w-4 ${activo ? "text-[#00e5a0]" : ""}`} />
                       {label}
                     </span>
-                    {href === "/conexiones" && conexionesAlerta > 0 ? (
+                    {href === "/panel/conexiones" && conexionesAlerta > 0 ? (
                       <span className="rounded-full bg-[#ffb800] px-1.5 py-0.5 text-[10px] font-extrabold text-[#0b0914]">
                         {conexionesAlerta}
                       </span>
@@ -392,7 +390,7 @@ export function Shell({ children }: { children: ReactNode }) {
             </nav>
 
             <div className="flex flex-wrap gap-4 border-t border-zinc-800 px-4 py-3 text-xs text-zinc-400">
-              <Link href="/inicio" onClick={() => setMenuMovil(false)} className="text-[#00e5a0] font-semibold">
+              <Link href="/" onClick={() => setMenuMovil(false)} className="text-[#00e5a0] font-semibold">
                 Web de inicio
               </Link>
               <Link href="/login" onClick={() => setMenuMovil(false)}>

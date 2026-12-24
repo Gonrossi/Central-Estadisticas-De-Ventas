@@ -7,24 +7,24 @@ export function MarcoPublico({ children }: { children: ReactNode }) {
     <div className="flex min-h-screen flex-col bg-[#f9f8fc] text-[#0b0914]">
       <header className="sticky top-0 z-30 border-b border-[#241e3b] bg-[#0b0914]/95 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <Link href="/inicio" aria-label="Unifique Web de Inicio">
+          <Link href="/" aria-label="Unifique Web de Inicio">
             <LogoUnifique tamano={36} variante="dark" subtitulo="LATAM COMMERCE" />
           </Link>
 
           <nav className="flex items-center gap-3 text-xs font-bold text-zinc-400 sm:gap-5">
-            <Link href="/inicio#plataforma" className="hidden transition hover:text-white md:inline">
+            <Link href="/#plataforma" className="hidden transition hover:text-white md:inline">
               Plataforma
             </Link>
-            <Link href="/inicio#modulos" className="hidden transition hover:text-white md:inline">
+            <Link href="/#modulos" className="hidden transition hover:text-white md:inline">
               Vistas
             </Link>
-            <Link href="/inicio#calculadora" className="hidden transition hover:text-white lg:inline">
+            <Link href="/#calculadora" className="hidden transition hover:text-white lg:inline">
               Calculadora
             </Link>
-            <Link href="/inicio#planes" className="hidden transition hover:text-white sm:inline">
+            <Link href="/#planes" className="hidden transition hover:text-white sm:inline">
               Planes
             </Link>
-            <Link href="/inicio#faq" className="hidden transition hover:text-white lg:inline">
+            <Link href="/#faq" className="hidden transition hover:text-white lg:inline">
               FAQ
             </Link>
             <Link
@@ -34,7 +34,7 @@ export function MarcoPublico({ children }: { children: ReactNode }) {
               Ingresar
             </Link>
             <Link
-              href="/"
+              href="/panel"
               className="rounded-xl bg-[#00e5a0] px-3.5 py-1.5 font-extrabold text-[#0b0914] shadow-xs transition hover:bg-[#34f5b8]"
             >
               Abrir portal →
@@ -61,22 +61,22 @@ export function MarcoPublico({ children }: { children: ReactNode }) {
               </p>
               <ul className="mt-3 space-y-2">
                 <li>
-                  <Link href="/" className="transition hover:text-[#00e5a0]">
+                  <Link href="/panel" className="transition hover:text-[#00e5a0]">
                     Portal interactivo (Demo)
                   </Link>
                 </li>
                 <li>
-                  <Link href="/reportes" className="transition hover:text-[#00e5a0]">
+                  <Link href="/panel/reportes" className="transition hover:text-[#00e5a0]">
                     Reportes PDF & Marca blanca
                   </Link>
                 </li>
                 <li>
-                  <Link href="/conexiones" className="transition hover:text-[#00e5a0]">
+                  <Link href="/panel/conexiones" className="transition hover:text-[#00e5a0]">
                     Integraciones OAuth
                   </Link>
                 </li>
                 <li>
-                  <Link href="/inicio#planes" className="transition hover:text-[#00e5a0]">
+                  <Link href="/#planes" className="transition hover:text-[#00e5a0]">
                     Planes y precios
                   </Link>
                 </li>

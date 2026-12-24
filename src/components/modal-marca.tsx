@@ -14,6 +14,10 @@ import {
 import { AvatarMarca } from "./avatar-marca";
 import { usePanel, type TabModalMarca } from "./contexto-panel";
 import type { FondoLogoMarca } from "@/lib/demo/datos";
+import {
+  intentarSubirLogoSupabase,
+  sincronizarPerfilMarcaSupabase,
+} from "@/lib/supabase/logos";
 
 const SITIOS_LATAM = [
   { sitio: "MLA", pais: "Argentina" },
@@ -128,6 +132,8 @@ function ModalMarcaContenido({
   const [logoFondo, setLogoFondo] = useState<FondoLogoMarca>(marca.logoFondo ?? "claro");
   const [urlManual, setUrlManual] = useState("");
   const [arrastrando, setArrastrando] = useState(false);
+  const [subiendo, setSubiendo] = useState(false);
+  const [origenLogo, setOrigenLogo] = useState<"supabase" | "local" | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [guardadoOk, setGuardadoOk] = useState(false);
 
@@ -144,8 +150,16 @@ function ModalMarcaContenido({
   async function cargarArchivo(file: File | undefined, destino: "actual" | "nueva") {
     if (!file) return;
     setError(null);
+    setSubiendo(true);
     try {
-      const url = await procesarImagenLogo(file);
+      // Intenta primero Supabase Storage (si hay sesión autenticada); si no, optimiza local.
+      const subidoRemoto = await intentarSubirLogoSupabase(
+        file,
+        destino === "actual" ? marca.id : "nueva-empresa",
+      );
+      const url = subidoRemoto ? subidoRemoto.url : await procesarImagenLogo(file);
+      setOrigenLogo(subidoRemoto ? "supabase" : "local");
+
       if (destino === "actual") {
         setLogoUrl(url);
         setGuardadoOk(false);
@@ -154,6 +168,8 @@ function ModalMarcaContenido({
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "No se pudo procesar la imagen.");
+    } finally {
+      setSubiendo(false);
     }
   }
 
@@ -185,11 +201,20 @@ function ModalMarcaContenido({
     e.preventDefault();
     const paisEncontrado =
       SITIOS_LATAM.find((s) => s.sitio === sitioML)?.pais ?? marca.pais;
+    const nombreFinal = nombre.trim() || marca.nombre;
+    const rubroFinal = rubro.trim() || marca.rubro;
     onActualizar(marca.id, {
-      nombre: nombre.trim() || marca.nombre,
-      rubro: rubro.trim() || marca.rubro,
+      nombre: nombreFinal,
+      rubro: rubroFinal,
       sitioML,
       pais: paisEncontrado,
+      logoUrl: logoUrl || null,
+      logoFondo,
+    });
+    void sincronizarPerfilMarcaSupabase(marca.id, {
+      nombre: nombreFinal,
+      rubro: rubroFinal,
+      sitioML,
       logoUrl: logoUrl || null,
       logoFondo,
     });
@@ -329,7 +354,11 @@ function ModalMarcaContenido({
                       Arrastrá tu logo acá o elegí un archivo
                     </p>
                     <p className="mt-0.5 text-[11px] text-[#70688a]">
-                      Se ajusta automáticamente con fondo limpio para sidebar y PDF
+                      {subiendo
+                        ? "Subiendo y optimizando logo..."
+                        : origenLogo === "supabase"
+                          ? "Guardado en Supabase Storage (bucket logos-empresas)"
+                          : "Se guarda en Supabase Storage al iniciar sesión (o local en modo demo)"}
                     </p>
                     <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
                       <button

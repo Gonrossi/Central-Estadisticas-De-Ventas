@@ -35,7 +35,7 @@ export default function PaginaLogin() {
       if (modo === "ingresar") {
         const { error: err } = await supabase.auth.signInWithPassword({ email, password });
         if (err) throw err;
-        router.push("/");
+        router.push("/panel");
         router.refresh();
       } else {
         const { error: err } = await supabase.auth.signUp({
@@ -150,7 +150,7 @@ export default function PaginaLogin() {
             </button>
 
             <Link
-              href="/"
+              href="/panel"
               className="inline-flex items-center gap-1 font-medium text-slate-600 hover:text-slate-900"
             >
               Ir al demo

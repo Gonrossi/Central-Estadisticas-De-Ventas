@@ -29,7 +29,7 @@ export async function GET(
 
   const redirigirError = (mensaje: string, platTag: string) => {
     metric("oauth.callback", 1, { plataforma: platTag, outcome: "error" });
-    const destino = new URL("/conexiones", origen);
+    const destino = new URL("/panel/conexiones", origen);
     destino.searchParams.set("error", mensaje);
     const res = NextResponse.redirect(destino);
     res.cookies.delete(COOKIE_STATE);
@@ -66,7 +66,7 @@ export async function GET(
       cuentas,
     });
 
-    const destino = new URL("/conexiones", origen);
+    const destino = new URL("/panel/conexiones", origen);
     destino.searchParams.set("conectado", plat);
     destino.searchParams.set("cuentas", String(cuentas.length));
     destino.searchParams.set("guardado", persistencia.guardado ? "1" : "0");

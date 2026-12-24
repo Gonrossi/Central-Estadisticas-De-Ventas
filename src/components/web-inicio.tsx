@@ -25,6 +25,7 @@ import {
 import { MarcoPublico } from "@/components/marco-publico";
 import { PLATAFORMAS } from "@/lib/conectores/registro";
 import { decimal, numero } from "@/lib/formato";
+import { guardarSolicitudAccesoSupabase } from "@/lib/supabase/logos";
 
 type TabHero = "pulso" | "reportes" | "alertas";
 type TabModulo = "resumen" | "reportes" | "conexiones" | "publicidad" | "productos";
@@ -54,7 +55,7 @@ const MODULOS_GALERIA: {
     titulo: "Resumen Ejecutivo, Cascada P&L y Mapa Semanal",
     subtitulo:
       "Pasá de la facturación bruta a la contribución real post-comisiones y post-Ads, descubrí tus días más fuertes y alterná ARS / USD al instante.",
-    href: "/",
+    href: "/panel",
     cta: "Abrir Resumen en vivo",
     badge: "3 VISTAS EN 1",
     puntos: [
@@ -73,7 +74,7 @@ const MODULOS_GALERIA: {
     titulo: "Reportes Ejecutivos PDF con el Logo de cada Empresa",
     subtitulo:
       "Subí el logo oficial de tu marca o de cada cliente de tu agencia, elegí plantilla y descargá PDF profesional, CSV para Excel o resumen listo para WhatsApp.",
-    href: "/reportes",
+    href: "/panel/reportes",
     cta: "Probar Centro de Reportes",
     badge: "MARCA BLANCA",
     puntos: [
@@ -92,7 +93,7 @@ const MODULOS_GALERIA: {
     titulo: "Conexiones OAuth Oficiales y Monitor de Salud",
     subtitulo:
       "Vinculá cuentas en minutos con acceso estrictamente de solo lectura, controlá frecuencias de sync, ejecutá backfills y auditá cada sincronización.",
-    href: "/conexiones",
+    href: "/panel/conexiones",
     cta: "Explorar Conexiones",
     badge: "SOLO LECTURA",
     puntos: [
@@ -111,7 +112,7 @@ const MODULOS_GALERIA: {
     titulo: "Publicidad Unificada y Simulador de Presupuesto",
     subtitulo:
       "Compará Meta Ads, Google Ads y TikTok Ads junto al MER real (incluyendo ventas de Mercado Libre) y simulá reasignaciones de pauta antes de gastar.",
-    href: "/publicidad",
+    href: "/panel/publicidad",
     cta: "Probar Simulador Ads",
     badge: "MER + SIMULADOR",
     puntos: [
@@ -130,7 +131,7 @@ const MODULOS_GALERIA: {
     titulo: "Catálogo SKU Unificado y Días de Cobertura de Stock",
     subtitulo:
       "Cruzá publicaciones de Mercado Libre con productos de Tiendanube y Shopify por SKU para saber margen real y cuántos días de stock te quedan.",
-    href: "/productos",
+    href: "/panel/productos",
     cta: "Ver Matriz de Productos",
     badge: "ALERTA QUIEBRE",
     puntos: [
@@ -225,6 +226,7 @@ export function WebInicio() {
   const [emailLead, setEmailLead] = useState("");
   const [empresaLead, setEmpresaLead] = useState("");
   const [paisLead, setPaisLead] = useState("Argentina");
+  const [enviandoLead, setEnviandoLead] = useState(false);
   const [leadEnviado, setLeadEnviado] = useState(false);
 
   const merCalc = adsMensualUsd > 0 ? factMensualUsd / adsMensualUsd : 0;
@@ -235,9 +237,16 @@ export function WebInicio() {
   const moduloSeleccionado =
     MODULOS_GALERIA.find((m) => m.id === moduloActivo) ?? MODULOS_GALERIA[0];
 
-  function enviarLead(e: FormEvent) {
+  async function enviarLead(e: FormEvent) {
     e.preventDefault();
     if (!emailLead.trim()) return;
+    setEnviandoLead(true);
+    await guardarSolicitudAccesoSupabase({
+      empresa: empresaLead,
+      email: emailLead,
+      pais: paisLead,
+    });
+    setEnviandoLead(false);
     setLeadEnviado(true);
   }
 
@@ -272,7 +281,7 @@ export function WebInicio() {
 
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <Link
-                  href="/"
+                  href="/panel"
                   className="inline-flex items-center gap-2 rounded-xl bg-[#5b21b6] px-5 py-3 text-sm font-extrabold text-white shadow-lg shadow-[#5b21b6]/35 transition hover:bg-[#4c1d95]"
                 >
                   Explorar portal interactivo
@@ -594,7 +603,7 @@ export function WebInicio() {
               </h2>
             </div>
             <Link
-              href="/"
+              href="/panel"
               className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#5b21b6] hover:underline"
             >
               Recorrer todas las pantallas en vivo
@@ -807,7 +816,7 @@ export function WebInicio() {
             </div>
 
             <Link
-              href="/"
+              href="/panel"
               className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#5b21b6] py-3 text-xs font-extrabold text-white transition hover:bg-[#4c1d95]"
             >
               Ver cómo quedaría mi panel
@@ -948,7 +957,7 @@ export function WebInicio() {
                 </div>
 
                 <Link
-                  href="/"
+                  href="/panel"
                   className={`mt-6 inline-flex justify-center rounded-xl px-4 py-2.5 text-xs font-extrabold transition ${
                     plan.destacado
                       ? "bg-[#5b21b6] text-white hover:bg-[#4c1d95]"
@@ -1031,7 +1040,7 @@ export function WebInicio() {
                     <strong>{empresaLead || "tu empresa"}</strong> ({paisLead}).
                   </p>
                   <Link
-                    href="/"
+                    href="/panel"
                     className="mt-3 inline-flex items-center gap-1 font-extrabold text-[#00e5a0] hover:underline"
                   >
                     Mientras tanto, explorá el portal demo →
@@ -1086,9 +1095,10 @@ export function WebInicio() {
                   </div>
                   <button
                     type="submit"
-                    className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-[#00e5a0] py-3 text-xs font-black text-[#0b0914] transition hover:bg-[#34f5b8]"
+                    disabled={enviandoLead}
+                    className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-[#00e5a0] py-3 text-xs font-black text-[#0b0914] transition hover:bg-[#34f5b8] disabled:opacity-60"
                   >
-                    Reservar onboarding gratuito
+                    {enviandoLead ? "Registrando solicitud..." : "Reservar onboarding gratuito"}
                     <ArrowRight className="h-3.5 w-3.5" />
                   </button>
                 </form>
