@@ -5,8 +5,10 @@ import { useSearchParams } from "next/navigation";
 import {
   Activity,
   AlertCircle,
+  Check,
   CheckCircle2,
   Clock,
+  Copy,
   Database,
   ExternalLink,
   History,
@@ -17,10 +19,17 @@ import {
   Settings2,
   ShieldCheck,
   SlidersHorizontal,
+  Webhook,
   X,
 } from "lucide-react";
 import { usePanel } from "@/components/contexto-panel";
-import { PLATAFORMAS, type InfoPlataforma } from "@/lib/conectores/registro";
+import {
+  ETIQUETA_CATEGORIA,
+  PLATAFORMAS,
+  PLATAFORMAS_OAUTH_LISTAS,
+  type CategoriaPlataforma,
+  type InfoPlataforma,
+} from "@/lib/conectores/registro";
 import type { Plataforma } from "@/lib/conectores/tipos";
 import type { ConexionDemo } from "@/lib/demo/datos";
 import { numero } from "@/lib/formato";
@@ -35,9 +44,10 @@ const SITIOS_ML = [
   { codigo: "MPE", pais: "Perú" },
 ];
 
-const IMPLEMENTADAS = new Set<Plataforma>(["mercadolibre", "meta", "ga4"]);
+const IMPLEMENTADAS = PLATAFORMAS_OAUTH_LISTAS;
 
 type FiltroEstado = "todas" | "activa" | "reconectar" | "no_conectada";
+type FiltroCategoria = "todas" | CategoriaPlataforma;
 
 function BannerRetornoOAuth() {
   const params = useSearchParams();
@@ -86,7 +96,7 @@ function etiquetaFrecuencia(f?: ConexionDemo["frecuencia"]): string {
 export default function PaginaConexiones() {
   const { marca, logsSync, cambioPromedio, actualizarConexion } = usePanel();
   const [sitioML, setSitioML] = useState(marca.sitioML || "MLA");
-  const [faseFiltro, setFaseFiltro] = useState<0 | 1 | 2 | 3>(0);
+  const [categoriaFiltro, setCategoriaFiltro] = useState<FiltroCategoria>("todas");
   const [estadoFiltro, setEstadoFiltro] = useState<FiltroEstado>("todas");
   const [busqueda, setBusqueda] = useState("");
   const [avisoLocal, setAvisoLocal] = useState<string | null>(null);
@@ -95,6 +105,7 @@ export default function PaginaConexiones() {
   const [sincronizandoGlobal, setSincronizandoGlobal] = useState(false);
   const [sincronizandoUno, setSincronizandoUno] = useState<Plataforma | null>(null);
   const [detallePlataforma, setDetallePlataforma] = useState<Plataforma | null>(null);
+  const [webhookCopiado, setWebhookCopiado] = useState(false);
 
   const estadoPorPlataforma = useMemo(
     () => new Map(marca.conexiones.map((c) => [c.plataforma, c])),
@@ -111,19 +122,20 @@ export default function PaginaConexiones() {
     return PLATAFORMAS.filter((p) => {
       const con = estadoPorPlataforma.get(p.plataforma);
       const est = con?.estado ?? "no_conectada";
-      if (faseFiltro !== 0 && p.fase !== faseFiltro) return false;
+      if (categoriaFiltro !== "todas" && p.categoria !== categoriaFiltro) return false;
       if (estadoFiltro !== "todas" && est !== estadoFiltro) return false;
       if (
         q &&
         !p.nombre.toLowerCase().includes(q) &&
         !p.descripcion.toLowerCase().includes(q) &&
+        !ETIQUETA_CATEGORIA[p.categoria].toLowerCase().includes(q) &&
         !(con?.cuenta ?? "").toLowerCase().includes(q)
       ) {
         return false;
       }
       return true;
     });
-  }, [faseFiltro, estadoFiltro, busqueda, estadoPorPlataforma]);
+  }, [categoriaFiltro, estadoFiltro, busqueda, estadoPorPlataforma]);
 
   const infoDetalle: InfoPlataforma | null = useMemo(
     () => PLATAFORMAS.find((p) => p.plataforma === detallePlataforma) ?? null,
@@ -404,8 +416,36 @@ export default function PaginaConexiones() {
           </div>
         </div>
 
-        {/* Filtros por búsqueda, estado y fase */}
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#e8e5f2] pt-4">
+        {/* Filtros por categoría (16 conectores) */}
+        <div className="mt-4 flex flex-wrap items-center gap-1.5 border-t border-[#e8e5f2] pt-3.5">
+          {(
+            [
+              ["todas", `Todas (${PLATAFORMAS.length})`],
+              ["marketplaces", "Marketplaces"],
+              ["tiendas", "Tiendas"],
+              ["publicidad", "Publicidad"],
+              ["pagos", "Pagos y finanzas"],
+              ["trafico_crm", "Tráfico y CRM"],
+              ["api", "Webhook / ERP"],
+            ] as const
+          ).map(([cat, label]) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setCategoriaFiltro(cat)}
+              className={`rounded-xl px-3 py-1.5 text-[11px] font-bold transition ${
+                categoriaFiltro === cat
+                  ? "bg-[#5b21b6] text-white shadow-xs"
+                  : "border border-[#e6e3ec] bg-[#f9f8fc] text-[#524c63] hover:border-[#c4b5fd] hover:text-[#0b0914]"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        {/* Filtros por búsqueda y estado */}
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <div className="relative">
               <Search className="pointer-events-none absolute top-2 left-2.5 h-3.5 w-3.5 text-slate-400" />
@@ -413,18 +453,18 @@ export default function PaginaConexiones() {
                 type="search"
                 value={busqueda}
                 onChange={(e) => setBusqueda(e.target.value)}
-                placeholder="Buscar plataforma o cuenta..."
-                className="w-52 rounded-xl border border-[#e6e3ec] bg-[#f9f8fc] py-1.5 pr-3 pl-8 text-xs text-[#0b0914] focus:border-[#5b21b6] focus:bg-white focus:outline-none"
+                placeholder="Buscar VTEX, Mercado Pago, Klaviyo..."
+                className="w-60 rounded-xl border border-[#e6e3ec] bg-[#f9f8fc] py-1.5 pr-3 pl-8 text-xs text-[#0b0914] focus:border-[#5b21b6] focus:bg-white focus:outline-none"
               />
             </div>
 
             <div className="inline-flex rounded-xl border border-[#e6e3ec] bg-[#f2eff7] p-0.5">
               {(
                 [
-                  ["todas", `Todas (${PLATAFORMAS.length})`],
+                  ["todas", `Todos (${PLATAFORMAS.length})`],
                   ["activa", `Activas (${activas})`],
                   ["reconectar", `Alerta (${reconectar})`],
-                  ["no_conectada", `Pendientes (${pendientes})`],
+                  ["no_conectada", `Disponibles (${pendientes})`],
                 ] as const
               ).map(([est, label]) => (
                 <button
@@ -443,29 +483,10 @@ export default function PaginaConexiones() {
             </div>
           </div>
 
-          <div className="inline-flex rounded-xl border border-[#e6e3ec] bg-[#f2eff7] p-0.5">
-            {(
-              [
-                [0, "Todas las fases"],
-                [1, "Fase 1 · MVP"],
-                [2, "Fase 2"],
-                [3, "Fase 3"],
-              ] as const
-            ).map(([fase, etiqueta]) => (
-              <button
-                key={fase}
-                type="button"
-                onClick={() => setFaseFiltro(fase)}
-                className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
-                  faseFiltro === fase
-                    ? "bg-[#5b21b6] text-white shadow-xs"
-                    : "text-[#70688a] hover:text-[#0b0914]"
-                }`}
-              >
-                {etiqueta}
-              </button>
-            ))}
-          </div>
+          <span className="text-[11px] font-semibold text-[#70688a]">
+            {IMPLEMENTADAS.size} conectores OAuth listos · {PLATAFORMAS.length} integraciones en
+            catálogo
+          </span>
         </div>
       </section>
 
@@ -495,9 +516,14 @@ export default function PaginaConexiones() {
                       {info.nombre.slice(0, 2).toUpperCase()}
                     </span>
                     <div>
-                      <h3 className="text-sm font-bold text-[#0b0914]">{info.nombre}</h3>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <h3 className="text-sm font-bold text-[#0b0914]">{info.nombre}</h3>
+                        <span className="rounded-md bg-[#f2eff7] px-1.5 py-0.5 text-[9.5px] font-extrabold text-[#5b21b6]">
+                          {info.metodoAuth}
+                        </span>
+                      </div>
                       <p className="text-[11px] text-[#70688a]">
-                        Fase {info.fase} · {info.tipos.join(", ")} · {etiquetaFrecuencia(con?.frecuencia)}
+                        {ETIQUETA_CATEGORIA[info.categoria]} · {etiquetaFrecuencia(con?.frecuencia)}
                       </p>
                     </div>
                   </div>
@@ -726,7 +752,7 @@ export default function PaginaConexiones() {
               </div>
 
               <div className="rounded-xl border border-[#e8e5f2] bg-[#f9f8fc] p-3.5">
-                <p className="font-bold text-[#0b0914]">Permisos OAuth (solo lectura)</p>
+                <p className="font-bold text-[#0b0914]">Permisos ({infoDetalle.metodoAuth})</p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {infoDetalle.scopes.map((sc) => (
                     <code
@@ -738,9 +764,49 @@ export default function PaginaConexiones() {
                   ))}
                 </div>
                 <p className="mt-2.5 text-[11px] text-[#70688a]">
-                  <strong>Requisito Fase 0:</strong> {infoDetalle.requisito}
+                  <strong>Requisito:</strong> {infoDetalle.requisito}
                 </p>
               </div>
+
+              {infoDetalle.plataforma === "webhook_api" ? (
+                <div className="rounded-xl border border-[#2a2245] bg-[#0b0914] p-3.5 text-white">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#00e5a0]">
+                      <Webhook className="h-3.5 w-3.5" />
+                      ENDPOINT DE INGESTA ERP / WEBHOOK
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        void navigator.clipboard.writeText(
+                          `https://unifique-latam.vercel.app/api/webhooks/${marca.id}`,
+                        );
+                        setWebhookCopiado(true);
+                        window.setTimeout(() => setWebhookCopiado(false), 1800);
+                      }}
+                      className="inline-flex items-center gap-1 rounded-md bg-white/10 px-2 py-0.5 text-[10px] font-bold text-white hover:bg-white/20"
+                    >
+                      {webhookCopiado ? (
+                        <>
+                          <Check className="h-3 w-3 text-[#00e5a0]" />
+                          Copiado
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3 w-3" />
+                          Copiar URL
+                        </>
+                      )}
+                    </button>
+                  </div>
+                  <code className="mt-2 block break-all rounded-lg bg-[#161226] p-2 font-mono text-[10px] text-[#c4b5fd]">
+                    POST https://unifique-latam.vercel.app/api/webhooks/{marca.id}
+                  </code>
+                  <p className="mt-2 text-[10px] text-[#b7b0ce]">
+                    Compatible con Tango, Contabilium, Zapier, Make y n8n (firma HMAC-SHA256).
+                  </p>
+                </div>
+              ) : null}
 
               <div className="space-y-3">
                 <div>

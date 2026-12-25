@@ -3,6 +3,8 @@
  * antes de conectar las APIs. Se reemplazarán por consultas a la base.
  */
 
+import type { Plataforma } from "@/lib/conectores/tipos";
+
 export type CanalVenta = "mercadolibre" | "tiendanube" | "shopify";
 export type CanalAds = "meta" | "google_ads" | "tiktok";
 
@@ -175,15 +177,7 @@ export const FUENTES_TRAFICO_DEMO: FuenteTraficoDemo[] = [
 ];
 
 export interface ConexionDemo {
-  plataforma:
-    | "mercadolibre"
-    | "meta"
-    | "ga4"
-    | "google_ads"
-    | "tiendanube"
-    | "shopify"
-    | "tiktok"
-    | "mercado_ads";
+  plataforma: Plataforma;
   estado: "activa" | "reconectar" | "no_conectada";
   cuenta?: string;
   sitio?: string;
@@ -292,6 +286,7 @@ export const MARCAS_DEMO: MarcaDemo[] = [
       { plataforma: "google_ads", estado: "activa", cuenta: "MCC · Norte Deportivo", ultimoSync: "Hace 30 min" },
       { plataforma: "tiendanube", estado: "activa", cuenta: "nortedeportivo.mitiendanube.com", ultimoSync: "Hace 12 min" },
       { plataforma: "shopify", estado: "activa", cuenta: "norte-latam.myshopify.com", ultimoSync: "Hace 42 min" },
+      { plataforma: "mercadopago", estado: "activa", cuenta: "Mercado Pago · Norte AR", ultimoSync: "Hace 14 min" },
       { plataforma: "tiktok", estado: "reconectar", cuenta: "TikTok · Norte AR", ultimoSync: "Hace 2 días", nota: "Token vencido — requiere nueva autorización" },
       { plataforma: "mercado_ads", estado: "no_conectada", nota: "Disponible en Fase 3" },
     ],

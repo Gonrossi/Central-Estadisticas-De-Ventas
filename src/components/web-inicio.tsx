@@ -102,7 +102,7 @@ const MODULOS_GALERIA: {
       "Alertas automáticas cuando vence un token con reconexión en 1 clic.",
     ],
     metricas: [
-      { label: "Plataformas", valor: "8 conectores", acento: true },
+      { label: "Plataformas", valor: "16 conectores", acento: true },
       { label: "Historial", valor: "180 días" },
       { label: "Seguridad", valor: "AES-256-GCM" },
     ],
@@ -573,10 +573,10 @@ export function WebInicio() {
             </h3>
             <ul className="mt-4 space-y-3 text-sm text-[#d4d0e2]">
               {[
-                "MER global y cascada de rentabilidad post-comisiones y post-Ads actualizados cada hora.",
-                "Conversión histórica diaria ARS / USD para medir crecimiento real sin distorsión inflacionaria.",
+                "MER global, cohortes LTV/CAC y cascada post-Ads actualizados cada hora.",
+                "16 conectores LATAM + globales: Mercado Libre, Tiendanube, VTEX, Shopify, Mercado Pago, Meta, Google y ERP.",
                 "Subí el logo de cada empresa y emití reportes PDF marca blanca o resúmenes de WhatsApp en 1 clic.",
-                "Cobertura de stock en días por SKU y simulador de presupuesto antes de mover tu inversión.",
+                "Asistente Pulso IA integrado para responder margen, quiebre de stock y presupuesto al instante.",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#00e5a0]" />
@@ -584,6 +584,52 @@ export function WebInicio() {
                 </li>
               ))}
             </ul>
+          </div>
+        </div>
+
+        {/* Comparativa directa frente a referentes globales y LATAM */}
+        <div className="mt-10 overflow-hidden rounded-2xl border border-[#e8e5f2] bg-white shadow-xs">
+          <div className="border-b border-[#e8e5f2] bg-[#f9f8fc] px-5 py-4">
+            <h3 className="text-sm font-black text-[#0b0914]">
+              Comparativa: Unifique vs. otras plataformas de analítica
+            </h3>
+            <p className="mt-0.5 text-xs text-[#70688a]">
+              Lo mejor de los referentes globales (Triple Whale / Polar) adaptado al ecosistema real
+              de Latinoamérica
+            </p>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[680px] text-left text-xs">
+              <thead>
+                <tr className="border-b border-[#e8e5f2] text-[11px] font-extrabold text-[#70688a]">
+                  <th className="px-5 py-3">Capacidad</th>
+                  <th className="bg-[#0b0914] px-4 py-3 text-center text-[#00e5a0]">Unifique.</th>
+                  <th className="px-4 py-3 text-center">Triple Whale / Polar</th>
+                  <th className="px-4 py-3 text-center">Real Trends / Nubi</th>
+                  <th className="px-4 py-3 text-center">Planillas Excel</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#f2eff7]">
+                {[
+                  ["Mercado Libre + Tiendanube + VTEX + Mercado Pago", "Nativo LATAM", "Solo Shopify / US", "Solo Mercado Libre", "Manual"],
+                  ["Publicidad unificada (Meta, Google, TikTok) + MER real", "Incluido", "Incluido", "No", "Manual"],
+                  ["Conversión histórica diaria ARS / USD", "Automática", "No", "No", "Se rompe"],
+                  ["Cohortes de retención, LTV/CAC y Pulso IA", "Incluido", "Planes +US$ 300/mes", "No", "No"],
+                  ["Reportes PDF marca blanca con logo de cada empresa", "Incluido", "Limitado", "No", "A mano"],
+                  ["Precio inicial pensado para LATAM", "Desde US$ 39/mes", "US$ 179–500+/mes", "Solo 1 canal", "Horas/hombre"],
+                ].map(([cap, uq, tw, rt, ex]) => (
+                  <tr key={cap} className="hover:bg-[#f9f8fc]">
+                    <td className="px-5 py-3 font-bold text-[#0b0914]">{cap}</td>
+                    <td className="bg-[#0b0914]/[0.04] px-4 py-3 text-center font-extrabold text-[#5b21b6]">
+                      {uq}
+                    </td>
+                    <td className="px-4 py-3 text-center text-[#524c63]">{tw}</td>
+                    <td className="px-4 py-3 text-center text-[#524c63]">{rt}</td>
+                    <td className="px-4 py-3 text-center text-[#70688a]">{ex}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </section>

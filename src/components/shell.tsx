@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   Activity,
   BarChart3,
+  Bot,
   Check,
   ChevronsUpDown,
   FileSpreadsheet,
@@ -16,12 +17,16 @@ import {
   Package,
   Plug,
   Plus,
+  Search,
   ShoppingBag,
+  Users,
   X,
 } from "lucide-react";
 import { LogoUnifique } from "./logo-unifique";
 import { AvatarMarca } from "./avatar-marca";
 import { ModalMarca } from "./modal-marca";
+import { AsistentePulso } from "./asistente-pulso";
+import { PaletaComandos } from "./paleta-comandos";
 import { usePanel } from "./contexto-panel";
 import { numero } from "@/lib/formato";
 import type { Moneda, Periodo } from "@/lib/metricas";
@@ -32,11 +37,12 @@ const NAV_ITEMS = [
   { href: "/panel/publicidad", label: "Publicidad", descripcion: "Meta, Google y TikTok", icon: Megaphone },
   { href: "/panel/trafico", label: "Tráfico", descripcion: "GA4 y embudo web", icon: Activity },
   { href: "/panel/productos", label: "Productos", descripcion: "SKUs unificados y stock", icon: Package },
+  { href: "/panel/clientes", label: "Clientes", descripcion: "Cohortes, LTV y recompra", icon: Users },
   { href: "/panel/reportes", label: "Reportes", descripcion: "Informes, PDF y envíos", icon: FileSpreadsheet },
-  { href: "/panel/conexiones", label: "Conexiones", descripcion: "OAuth e integraciones", icon: Plug },
+  { href: "/panel/conexiones", label: "Conexiones", descripcion: "16 integraciones OAuth/API", icon: Plug },
 ] as const;
 
-const NAV_MOVIL = [NAV_ITEMS[0], NAV_ITEMS[1], NAV_ITEMS[2], NAV_ITEMS[5], NAV_ITEMS[6]];
+const NAV_MOVIL = [NAV_ITEMS[0], NAV_ITEMS[1], NAV_ITEMS[5], NAV_ITEMS[6], NAV_ITEMS[7]];
 
 const PERIODOS: { valor: Periodo; etiqueta: string }[] = [
   { valor: 7, etiqueta: "7D" },
@@ -66,6 +72,19 @@ export function Shell({ children }: { children: ReactNode }) {
   } = usePanel();
   const [menuMovil, setMenuMovil] = useState(false);
   const [selectorAbierto, setSelectorAbierto] = useState(false);
+  const [iaAbierta, setIaAbierta] = useState(false);
+  const [comandosAbierto, setComandosAbierto] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setComandosAbierto((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   if (!pathname.startsWith("/panel")) {
     return <>{children}</>;
@@ -453,6 +472,31 @@ export function Shell({ children }: { children: ReactNode }) {
           </div>
 
           <div className="flex items-center gap-2">
+            {/* Buscador rápido Ctrl+K */}
+            <button
+              type="button"
+              onClick={() => setComandosAbierto(true)}
+              className="hidden items-center gap-2 rounded-xl border border-[#e6e3ec] bg-[#f9f8fc] px-2.5 py-1.5 text-xs font-semibold text-[#70688a] transition hover:border-[#c4b5fd] hover:text-[#0b0914] md:inline-flex"
+              title="Abrir paleta de comandos (Ctrl+K)"
+            >
+              <Search className="h-3.5 w-3.5 text-[#5b21b6]" />
+              <span className="hidden xl:inline">Buscar...</span>
+              <kbd className="rounded bg-white px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#524c63] ring-1 ring-[#e6e3ec]">
+                Ctrl K
+              </kbd>
+            </button>
+
+            {/* Botón Pulso IA */}
+            <button
+              type="button"
+              onClick={() => setIaAbierta(true)}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#0b0914] px-3 py-1.5 text-xs font-extrabold text-white shadow-xs transition hover:bg-[#1e1833]"
+              title="Consultar al asistente analítico Pulso IA"
+            >
+              <Bot className="h-3.5 w-3.5 text-[#00e5a0]" />
+              <span className="hidden sm:inline">Pulso IA</span>
+            </button>
+
             {/* Botón rápido de logo de empresa */}
             <button
               type="button"
@@ -460,7 +504,7 @@ export function Shell({ children }: { children: ReactNode }) {
               className="hidden items-center gap-1.5 rounded-xl border border-[#ddd4f7] bg-[#f4f1fc] px-2.5 py-1.5 text-xs font-bold text-[#5b21b6] transition hover:bg-[#ede9fe] xl:inline-flex"
             >
               <ImagePlus className="h-3.5 w-3.5" />
-              {marca.logoUrl ? "Logo empresa" : "+ Sumar logo"}
+              {marca.logoUrl ? "Logo" : "+ Logo"}
             </button>
 
             {/* Selector de período */}
@@ -542,6 +586,16 @@ export function Shell({ children }: { children: ReactNode }) {
 
       {/* Modal global para subir logos y sumar empresas */}
       <ModalMarca />
+
+      {/* Asistente analítico Pulso IA */}
+      <AsistentePulso abierto={iaAbierta} onCerrar={() => setIaAbierta(false)} />
+
+      {/* Paleta de comandos rápida (Ctrl+K) */}
+      <PaletaComandos
+        abierto={comandosAbierto}
+        onCerrar={() => setComandosAbierto(false)}
+        onAbrirIA={() => setIaAbierta(true)}
+      />
     </div>
   );
 }

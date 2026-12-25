@@ -107,10 +107,23 @@ export function ProveedorPanel({ children }: { children: ReactNode }) {
     return todas.map((m) => {
       const ov = persistido.overrides[m.id];
       const conOv = persistido.conexionesOverride[m.id];
+      const existentes = new Set(m.conexiones.map((c) => c.plataforma));
       const conexiones = m.conexiones.map((c) => {
         const patch = conOv?.[c.plataforma];
         return patch ? { ...c, ...patch } : c;
       });
+      if (conOv) {
+        for (const [plat, patch] of Object.entries(conOv)) {
+          const p = plat as Plataforma;
+          if (!existentes.has(p) && patch) {
+            conexiones.push({
+              plataforma: p,
+              estado: patch.estado ?? "no_conectada",
+              ...patch,
+            });
+          }
+        }
+      }
       return {
         ...m,
         nombre: ov?.nombre ?? m.nombre,

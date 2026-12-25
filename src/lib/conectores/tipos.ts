@@ -8,13 +8,27 @@ export type Plataforma =
   | "mercadolibre"
   | "tiendanube"
   | "shopify"
+  | "vtex"
+  | "woocommerce"
+  | "amazon"
   | "meta"
   | "google_ads"
   | "tiktok"
   | "mercado_ads"
-  | "ga4";
+  | "mercadopago"
+  | "stripe"
+  | "ga4"
+  | "gsc"
+  | "klaviyo"
+  | "webhook_api";
 
-export type TipoDato = "ventas" | "publicidad" | "trafico";
+export type TipoDato =
+  | "ventas"
+  | "publicidad"
+  | "trafico"
+  | "pagos"
+  | "retencion"
+  | "personalizado";
 
 export interface Tokens {
   accessToken: string;

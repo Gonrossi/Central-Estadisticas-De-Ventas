@@ -1,10 +1,10 @@
 import { randomBytes } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import { metric } from "@vercel/functions";
-import { obtenerConector } from "@/lib/conectores/registro";
+import { obtenerConector, PLATAFORMAS_OAUTH_LISTAS } from "@/lib/conectores/registro";
 import type { Plataforma } from "@/lib/conectores/tipos";
 
-const PERMITIDAS = new Set<Plataforma>(["mercadolibre", "meta", "ga4"]);
+const PERMITIDAS = PLATAFORMAS_OAUTH_LISTAS;
 const COOKIE_STATE = "unifique_oauth_state";
 
 function baseUrl(req: NextRequest): string {
