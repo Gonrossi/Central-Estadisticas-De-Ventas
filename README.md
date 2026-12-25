@@ -20,20 +20,28 @@ Toda la identidad de marca, pantallas editables en OpenPencil, arquitectura y pa
 - **Publicidad (`/panel/publicidad`)**: inversión vs. valor por plataforma, **simulador interactivo de presupuesto Ads**, detalle ordenable por campaña y exportación CSV.
 - **Tráfico (`/panel/trafico`)**: sesiones GA4, **embudo de conversión visual**, tabla fuente/medio UTM y exportación CSV.
 - **Productos (`/panel/productos`)**: catálogo unificado por SKU, **matriz estratégica de 4 cuadrantes**, días estimados de cobertura de stock y exportación CSV.
+- **Clientes (`/panel/clientes`)**: **LTV promedio (180D)**, **CAC combinado**, ratio **LTV / CAC**, tasa de recompra, **matriz heatmap de cohortes de retención** (`% Retención` / `LTV acumulado`) e ingresos de clientes nuevos vs. recurrentes.
 - **Reportes (`/panel/reportes`)**: 4 plantillas ejecutivas (*Ejecutivo*, *Performance Ads*, *SKU & Stock*, *Consolidado Agencia*), membrete imprimible a **PDF con el logo de cada empresa** (opción marca blanca), resumen listo para WhatsApp, descargas CSV para Excel y envíos automáticos programados.
-- **Conexiones (`/panel/conexiones`)**: monitor de salud de sincronización, reconexión interactiva, drawer de configuración por conector (scopes OAuth solo lectura, frecuencia, backfill histórico), selector de sitio ML (`MLA` a `MPE`) e historial de ejecuciones.
+- **Conexiones (`/panel/conexiones`)**: catálogo de **16 integraciones categorizadas** (Marketplaces, Tiendas, Publicidad, Pagos y finanzas, Tráfico/CRM y Webhook/ERP), monitor de salud, reconexión interactiva, drawer con scopes OAuth solo lectura, frecuencias, backfill histórico, generador de endpoint Webhook y log de ejecuciones.
+- **Pulso IA y Paleta de Comandos (`Ctrl+K`)**: asistente analítico en vivo sobre los datos de la empresa activa y buscador rápido global de vistas, empresas y acciones.
 - **Logos de empresas y multi-marca**: modal global para subir el logo de cada empresa a **Supabase Storage (`logos-empresas`)** (con respaldo local en modo demo), personalizar fondo del contenedor y sumar nuevas empresas cliente al portal.
 
 ### 2. Web de inicio y páginas públicas requeridas para Fase 0 (Meta / Google / ML)
-- **Web de inicio comercial (`/`)**: hero interactivo con mockup en vivo (`ARS / USD`, *Pulso*, *Marca blanca*, *Alertas*), cobertura LATAM, comparativa Antes vs. Con Unifique, galería interactiva de módulos, calculadora de MER/ahorro, planes con toggle mensual/anual, FAQ y formulario de onboarding conectado a Supabase (`solicitudes_acceso`). Redirecciones automáticas desde `/inicio` y `/landing`.
+- **Web de inicio comercial (`/`)**: hero interactivo con mockup en vivo (`ARS / USD`, *Pulso*, *Marca blanca*, *Alertas*), cobertura LATAM, comparativa Antes vs. Con Unifique + **tabla comparativa frente a Triple Whale / Polar / Real Trends / Excel**, galería interactiva de módulos, calculadora de MER/ahorro, planes con toggle mensual/anual, FAQ y formulario de onboarding conectado a Supabase (`solicitudes_acceso`). Redirecciones automáticas desde `/inicio` y `/landing`.
 - **Política de privacidad (`/privacidad`)** — redactada para App Review de Meta, verificación OAuth de Google y normativa LATAM (Ley 25.326, LGPD, LFPDPPP).
 - **Términos de servicio (`/terminos`)**
 - **Acceso / Registro (`/login`)** — conectado a Supabase Auth con acceso directo al modo demo.
 
 ### 3. Base de datos, conectores y seguridad
-- **Esquema PostgreSQL / Supabase** (`supabase/migrations/20261220000000_esquema_inicial.sql`): multi-cliente con RLS, capa cruda, modelo unificado (`ventas`, `rendimiento_anuncios`, `trafico_diario`, `productos`, `tipos_cambio`) y vista diaria.
-- **Conectores OAuth Fase 1** (`src/lib/conectores/`): interfaz común e implementaciones iniciales para **Mercado Libre**, **Meta Ads** y **Google Analytics 4**.
+- **Esquema PostgreSQL / Supabase** (`supabase/migrations/`): multi-cliente con RLS, capa cruda, modelo unificado (`ventas`, `rendimiento_anuncios`, `trafico_diario`, `productos`, `tipos_cambio`), bucket de Storage **`logos-empresas`**, `reportes_programados` y `solicitudes_acceso`.
+- **Conectores OAuth implementados (5)** (`src/lib/conectores/`): **Mercado Libre**, **Meta Ads**, **Google Analytics 4**, **Tiendanube** y **Shopify** (sobre un catálogo de 16 integraciones).
 - **Persistencia segura**: cifrado `AES-256-GCM` (`src/lib/cripto.ts`), validación CSRF en `/api/oauth/[plataforma]` y `/api/oauth/[plataforma]/callback`, persistencia en Supabase (`src/lib/conectores/persistencia.ts`) y métricas de observabilidad (`@vercel/functions`).
+
+## Próximos pasos pendientes
+
+- [ ] **Conectar Pulso IA a un modelo LLM real** (Vercel AI SDK / AI Gateway) con contexto seguro de métricas por organización.
+- [ ] **Implementar el endpoint real `POST /api/webhooks/[marcaId]`** con verificación de firma `HMAC-SHA256` para ingesta de ventas desde ERPs LATAM (Tango, Contabilium), n8n o Make.
+- [ ] **Cargar credenciales OAuth de producción** (Mercado Libre, Tiendanube, Shopify, Meta Ads y GA4) en Vercel y activar trabajos programados de sincronización (`Vercel Schedules`).
 
 ## Cómo ejecutarlo localmente
 
